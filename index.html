@@ -1,0 +1,2013 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VYRON — Competitive Esports Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Rajdhani:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#06070d;
+  --surface:#0c0e18;
+  --panel:rgba(16,19,32,.72);
+  --panel-hi:rgba(24,29,48,.85);
+  --line:rgba(255,255,255,.08);
+  --line-hi:rgba(0,229,255,.35);
+  --tx:#f3f5fc;
+  --mut:#7d85a0;
+  --a:#ff4655;
+  --b:#7c3aed;
+  --c:#00e5ff;
+  --ok:#10b981;
+  --warn:#f59e0b;
+  --g:linear-gradient(135deg,#ff4655 0%,#9333ea 52%,#00e5ff 100%);
+  --g-sub:linear-gradient(90deg,rgba(255,70,85,.14),rgba(147,51,234,.12),rgba(0,229,255,.1));
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--tx);
+  font-family:'Inter',system-ui,-apple-system,sans-serif;
+  min-height:100vh;
+  overflow-x:hidden;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  background-image:
+    radial-gradient(circle at 12% 10%, rgba(255,70,85,.13), transparent 38%),
+    radial-gradient(circle at 88% 15%, rgba(0,229,255,.11), transparent 40%),
+    radial-gradient(circle at 50% 95%, rgba(124,58,237,.14), transparent 45%),
+    linear-gradient(rgba(255,255,255,.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.022) 1px, transparent 1px);
+  background-size:100% 100%,100% 100%,100% 100%,44px 44px,44px 44px;
+}
+
+header{
+  position:sticky;top:0;z-index:30;
+  backdrop-filter:blur(20px) saturate(160%);
+  background:rgba(6,7,13,.84);
+  border-bottom:1px solid var(--line);
+}
+.nav{max-width:1280px;margin:auto;display:flex;align-items:center;gap:5px;padding:10px 16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto;user-select:none}
+.brand-mark{
+  width:34px;height:34px;border-radius:9px;background:var(--g);
+  display:grid;place-items:center;font-family:'Rajdhani',sans-serif;font-weight:800;font-size:20px;color:#fff;
+  box-shadow:0 0 22px rgba(255,70,85,.45);clip-path:polygon(14% 0,100% 0,100% 86%,86% 100%,0 100%,0 14%);
+}
+.logo{
+  font-family:'Rajdhani',sans-serif;font-weight:800;font-size:26px;letter-spacing:3.5px;
+  background:linear-gradient(90deg,#fff 20%,#a5b4fc 70%,#00e5ff 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.brand-tag{font-size:10px;font-weight:700;letter-spacing:1.4px;padding:3px 7px;border-radius:6px;background:rgba(0,229,255,.1);border:1px solid rgba(0,229,255,.28);color:var(--c);text-transform:uppercase}
+
+.tab{
+  position:relative;border:1px solid transparent;background:transparent;color:var(--mut);
+  font:600 12.5px 'Inter',sans-serif;padding:6px 10px;border-radius:11px;cursor:pointer;transition:.22s;
+  display:inline-flex;align-items:center;gap:7px;
+}
+.tab .nav-hex{width:27px;height:27px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .22s,filter .22s}
+.tab .nav-hex svg{width:100%;height:100%;overflow:visible}
+.tab:hover{color:var(--tx);background:rgba(255,255,255,.04);border-color:var(--line)}
+.tab:hover .nav-hex{transform:scale(1.08)}
+.tab.on{
+  color:#fff;background:linear-gradient(135deg,rgba(255,112,24,.22),rgba(124,58,237,.22));
+  border-color:rgba(255,122,26,.55);box-shadow:0 4px 20px rgba(255,122,26,.18),inset 0 1px 0 rgba(255,255,255,.14);
+}
+.tab.on .nav-hex{filter:drop-shadow(0 0 8px rgba(255,122,26,.75))}
+
+.snd-btn{
+  border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--tx);
+  font:600 12px 'Inter',sans-serif;padding:7px 11px;border-radius:10px;cursor:pointer;transition:.2s;
+  display:inline-flex;align-items:center;gap:5px;margin-left:4px;
+}
+.snd-btn:hover{border-color:var(--c);background:rgba(0,229,255,.1)}
+.snd-btn.muted{opacity:.5;color:var(--mut)}
+
+.sec-badge{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;flex-shrink:0}
+.sec-badge svg{width:100%;height:100%;overflow:visible}
+
+main{max-width:1240px;margin:auto;padding:26px 20px 70px}
+section{display:none;animation:fadeSlide .35s cubic-bezier(.2,.8,.2,1)}
+section.on{display:block}
+@keyframes fadeSlide{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+.card{
+  background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;
+  backdrop-filter:blur(14px);box-shadow:0 18px 40px rgba(0,0,0,.35);transition:.25s;
+}
+.card:hover{border-color:rgba(255,255,255,.16)}
+h2{margin:0 0 14px;font-family:'Rajdhani',sans-serif;font-weight:800;font-size:26px;letter-spacing:.6px;text-transform:uppercase;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+h3{margin:0 0 14px;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:19px;letter-spacing:.5px;text-transform:uppercase;color:#e2e8f0}
+
+.btn{
+  position:relative;border:0;color:#fff;font:700 13.5px 'Inter',sans-serif;padding:11px 19px;border-radius:10px;
+  cursor:pointer;background:var(--g);background-size:180% 180%;transition:.25s;overflow:hidden;
+  box-shadow:0 6px 20px rgba(255,70,85,.28);letter-spacing:.3px;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(255,70,85,.42);background-position:100% 0}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:rgba(255,255,255,.04);border:1px solid var(--line);box-shadow:none;color:var(--tx)}
+.btn.ghost:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.22)}
+.btn.danger{background:rgba(255,70,85,.14);border:1px solid rgba(255,70,85,.4);color:#ff7b86;box-shadow:none}
+.btn.danger:hover{background:rgba(255,70,85,.25);color:#fff}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+
+input,select{
+  background:rgba(6,8,15,.75);border:1px solid var(--line);color:var(--tx);padding:10px 14px;border-radius:10px;
+  font:14px 'Inter',sans-serif;outline:none;transition:.2s;min-width:0;
+}
+input:focus,select:focus{border-color:var(--c);box-shadow:0 0 0 3px rgba(0,229,255,.14)}
+
+/* Neon Hex Level Badges (Levels 1-10) */
+.lvl-badge{
+  display:inline-flex;align-items:center;justify-content:center;
+  position:relative;flex-shrink:0;vertical-align:middle;
+  transition:transform .2s,filter .2s;
+}
+.lvl-badge:hover{transform:scale(1.08)}
+.lvl-badge svg{display:block;width:100%;height:100%;overflow:visible}
+
+/* Avatar helper */
+.avatar-box{
+  border-radius:11px;background:linear-gradient(135deg,#1e243b,#2d1f47) center/cover no-repeat;
+  border:1px solid rgba(255,255,255,.14);display:grid;place-items:center;
+  font-family:'Rajdhani',sans-serif;font-weight:800;color:#fff;flex-shrink:0;overflow:hidden;
+}
+
+/* Profile */
+.pwrap{border-radius:20px;border:1px solid var(--line);background:var(--panel);overflow:hidden;padding-bottom:22px}
+.banner{
+  height:210px;
+  background:linear-gradient(125deg,#120d24 0%,#1d1136 45%,#0b2538 100%) center/cover;
+  position:relative;border-bottom:1px solid var(--line);
+}
+.banner::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(6,7,13,.85),transparent 65%)}
+.banner label{position:absolute;right:16px;top:16px;z-index:2}
+.phead{display:flex;gap:20px;align-items:flex-end;padding:0 24px;margin-top:-58px;position:relative;z-index:2;flex-wrap:wrap}
+.av{
+  width:116px;height:116px;border-radius:22px;border:3px solid #0b0d17;background:var(--g) center/cover;
+  display:grid;place-items:center;font-family:'Rajdhani',sans-serif;font-size:48px;font-weight:800;cursor:pointer;
+  position:relative;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.6);transition:.25s;
+}
+.av:hover{transform:translateY(-3px);box-shadow:0 0 0 2px var(--c),0 14px 34px rgba(0,229,255,.35)}
+.av span{position:absolute;inset:0;display:grid;place-items:center;background:rgba(6,7,13,.72);font:600 12px 'Inter',sans-serif;opacity:0;transition:.2s}
+.av:hover span{opacity:1}
+.nm{font-family:'Rajdhani',sans-serif;font-size:32px;font-weight:800;letter-spacing:.6px;line-height:1.1;margin-bottom:8px}
+.elo-strip{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.elo-chip{
+  display:inline-flex;align-items:center;gap:8px;padding:4px 12px 4px 8px;border-radius:11px;
+  background:rgba(10,13,24,.88);border:1px solid rgba(255,255,255,.12);
+  box-shadow:0 4px 16px rgba(0,0,0,.35);
+}
+.elo-val{font-family:'Rajdhani',sans-serif;font-weight:800;font-size:16px;letter-spacing:.5px;color:#fff}
+.elo-sub{font-size:11px;color:var(--mut);font-weight:600}
+.pill{
+  display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:8px;font-size:12px;font-weight:700;
+  background:rgba(255,255,255,.05);border:1px solid var(--line);margin-right:6px;letter-spacing:.3px;
+}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-top:18px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.stat{background:rgba(6,8,15,.55);border:1px solid var(--line);border-radius:12px;padding:13px 10px;text-align:center;transition:.2s}
+.stat:hover{border-color:rgba(0,229,255,.35);transform:translateY(-2px)}
+.stat b{display:block;font-family:'Rajdhani',sans-serif;font-size:24px;font-weight:800;color:#fff}
+.stat small{color:var(--mut);font-size:11.5px;text-transform:uppercase;letter-spacing:.6px}
+.row{display:flex;gap:10px;align-items:center}
+.fr{
+  display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;
+  background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.05);transition:.2s;
+}
+.fr:hover{background:rgba(255,255,255,.06);border-color:var(--line)}
+.dot{width:9px;height:9px;border-radius:50%;background:#475569}.dot.on{background:var(--ok);box-shadow:0 0 10px var(--ok)}
+.mini{
+  width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#1e243b,#2d1f47) center/cover no-repeat;
+  border:1px solid rgba(255,255,255,.12);display:grid;place-items:center;font-family:'Rajdhani',sans-serif;font-weight:800;font-size:17px;flex-shrink:0;
+}
+.msg{font-size:13px;color:var(--mut);margin-top:8px;min-height:18px}
+
+.clickable-nick{cursor:pointer;transition:.18s;border-bottom:1px dashed transparent}
+.clickable-nick:hover{color:var(--c);border-bottom-color:var(--c)}
+
+/* Match History rows */
+.mh-item{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;
+  border-radius:11px;background:rgba(6,8,15,.6);border:1px solid var(--line);font-size:13px;flex-wrap:wrap;
+}
+.mh-win{border-left:3px solid var(--ok)}
+.mh-loss{border-left:3px solid var(--a)}
+.mh-res{font-family:'Rajdhani',sans-serif;font-weight:800;font-size:14px;padding:2px 8px;border-radius:6px}
+.mh-win .mh-res{background:rgba(16,185,129,.15);color:#34d399}
+.mh-loss .mh-res{background:rgba(255,70,85,.15);color:#ff7b86}
+
+/* Play & Lobby */
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:16px 0}
+.mode{
+  padding:16px;border-radius:14px;background:rgba(6,8,15,.6);border:1px solid var(--line);
+  cursor:pointer;transition:.25s;text-align:left;color:var(--tx);position:relative;overflow:hidden;
+}
+.mode:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.25)}
+.mode.on{
+  background:linear-gradient(135deg,rgba(255,70,85,.22),rgba(124,58,237,.28));
+  border-color:var(--a);box-shadow:0 10px 26px rgba(255,70,85,.2);
+}
+.mode b{display:block;font-family:'Rajdhani',sans-serif;font-size:20px;font-weight:800;letter-spacing:.5px}
+.mode small{color:var(--mut);font-size:12.5px}
+.mode.on small{color:#e2e8f0}
+
+.lobby-box{
+  background:rgba(6,8,15,.65);border:1px solid var(--line);border-radius:16px;padding:18px;margin:18px auto;max-width:760px;text-align:left;
+}
+.slots{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:14px}
+.slot{
+  background:rgba(255,255,255,.025);border:1px dashed rgba(255,255,255,.18);border-radius:13px;
+  padding:14px 8px;text-align:center;min-height:126px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;transition:.2s;
+}
+.slot.filled{
+  border-style:solid;border-color:rgba(0,229,255,.35);
+  background:linear-gradient(170deg,rgba(0,229,255,.08),rgba(124,58,237,.1));
+}
+.slot.empty{cursor:pointer}.slot.empty:hover{border-color:var(--c);background:rgba(0,229,255,.06);transform:translateY(-2px)}
+.slot b{font-size:13px;word-break:break-all;max-width:100%}
+.slot small{font-size:11px;color:var(--mut)}
+
+.find{text-align:center;padding:28px 18px}
+.timer{font-family:'Rajdhani',sans-serif;font-size:56px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:2px;line-height:1.1}
+.radar{width:76px;height:76px;border-radius:50%;margin:12px auto;border:2px solid var(--c);position:relative;display:none}
+.radar.on{display:block}
+.radar::before{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--c);animation:ping 1.4s infinite}
+.radar::after{content:"";position:absolute;left:50%;top:50%;width:50%;height:2px;background:var(--c);transform-origin:left;animation:spin 1.4s linear infinite}
+@keyframes ping{to{transform:scale(1.8);opacity:0}}@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Cup / Tournaments */
+.cup-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+.cup-card{
+  background:rgba(12,15,26,.82);border:1px solid var(--line);border-radius:16px;padding:18px;
+  display:flex;flex-direction:column;justify-content:space-between;gap:14px;transition:.25s;
+}
+.cup-card:hover{border-color:rgba(255,122,26,.45);transform:translateY(-3px)}
+.cup-prize{font-family:'Rajdhani',sans-serif;font-size:24px;font-weight:800;color:#fbbf24}
+
+/* Leaderboards & Empty States */
+.list{display:flex;flex-direction:column;gap:9px}
+.it{
+  display:grid;grid-template-columns:46px 1fr auto auto;gap:14px;align-items:center;
+  padding:14px 18px;border-radius:14px;background:rgba(12,15,26,.78);border:1px solid var(--line);transition:.25s;
+}
+.it:hover{transform:translateX(5px);border-color:rgba(0,229,255,.35);background:var(--g-sub)}
+.rk{font-family:'Rajdhani',sans-serif;font-size:24px;font-weight:800;color:var(--mut);text-align:center}
+.it:nth-child(1) .rk{color:#fbbf24;text-shadow:0 0 14px rgba(251,191,36,.45)}
+.it:nth-child(2) .rk{color:#cbd5e1}
+.it:nth-child(3) .rk{color:#d97706}
+.up{color:var(--ok);font-weight:700}.dn{color:var(--a);font-weight:700}
+
+.pl-meta{display:flex;align-items:center;gap:8px;margin-top:4px;flex-wrap:wrap}
+
+.empty-state{
+  text-align:center;padding:42px 20px;border-radius:16px;border:1px dashed rgba(255,255,255,.14);
+  background:rgba(6,8,15,.45);color:var(--mut);
+}
+.empty-state b{display:block;color:var(--tx);font-size:16px;margin-bottom:6px}
+
+.roster-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.rtag{font-size:11.5px;padding:3px 9px;border-radius:7px;background:rgba(255,255,255,.05);border:1px solid var(--line);color:#e2e8f0;font-weight:500}
+.rtag.coach{border-color:rgba(245,158,11,.4);color:#fbbf24;background:rgba(245,158,11,.1)}
+
+/* Admin */
+.team-adm-card{background:rgba(6,8,15,.6);border:1px solid var(--line);border-radius:14px;padding:15px;transition:.2s}
+.team-adm-card:hover{border-color:rgba(255,255,255,.18)}
+.roster-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;margin-top:10px}
+
+.elo-legend{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:8px;
+  margin-top:12px;padding:12px;border-radius:12px;background:rgba(6,8,15,.55);border:1px solid var(--line);
+}
+.elo-leg-item{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--mut)}
+.elo-leg-item b{color:var(--tx);display:block;font-size:12.5px}
+
+/* Modals & Server Veto Room */
+.modal{position:fixed;inset:0;background:rgba(3,4,9,.82);display:none;place-items:center;z-index:50;backdrop-filter:blur(10px);padding:16px;overflow-y:auto}
+.modal.on{display:grid}
+.modal .card{background:#0d101d;border:1px solid rgba(255,255,255,.14);text-align:center;max-width:460px;width:100%;animation:fadeSlide .28s}
+
+.server-card{
+  background:#0a0d18;border:1px solid rgba(0,229,255,.32);border-radius:20px;padding:24px;
+  max-width:960px;width:100%;box-shadow:0 25px 70px rgba(0,0,0,.85),0 0 40px rgba(0,229,255,.12);
+  animation:fadeSlide .3s;text-align:left;
+}
+.srv-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.srv-badge{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:8px;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.35);color:#34d399;font-size:12px;font-weight:700}
+.srv-grid{display:grid;grid-template-columns:1fr 1.35fr 1fr;gap:16px;margin-top:18px;align-items:start}
+.team-box{background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:14px;padding:14px}
+.team-box.active-turn{border-color:var(--c);box-shadow:0 0 24px rgba(0,229,255,.16);background:rgba(0,229,255,.04)}
+.srv-player{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:9px;background:rgba(6,8,15,.65);border:1px solid rgba(255,255,255,.05);margin-top:7px;font-size:13px}
+.srv-player.captain{border-color:rgba(251,191,36,.45);background:rgba(251,191,36,.07)}
+.cap-tag{font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:6px;background:rgba(251,191,36,.2);color:#fbbf24;text-transform:uppercase}
+
+.veto-center{background:rgba(6,8,15,.7);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}
+.turn-banner{padding:10px 12px;border-radius:10px;background:rgba(0,229,255,.1);border:1px solid rgba(0,229,255,.3);font-weight:700;font-size:13.5px;color:#e0f2fe;margin-bottom:12px}
+.map-pool{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.map-card{
+  position:relative;padding:13px 12px;border-radius:11px;border:1px solid var(--line);
+  background:linear-gradient(135deg,rgba(255,255,255,.05),rgba(255,255,255,.015));
+  color:var(--tx);cursor:pointer;transition:.2s;text-align:left;display:flex;align-items:center;justify-content:space-between;
+}
+.map-card:hover:not(:disabled){border-color:var(--a);background:rgba(255,70,85,.14);transform:translateY(-2px)}
+.map-card.banned{opacity:.42;border-color:rgba(255,70,85,.35);background:rgba(255,70,85,.08);text-decoration:line-through;cursor:not-allowed}
+.map-card.picked{
+  grid-column:1/-1;border-color:var(--ok);background:linear-gradient(135deg,rgba(16,185,129,.22),rgba(0,229,255,.15));
+  box-shadow:0 0 25px rgba(16,185,129,.25);cursor:default;
+}
+.veto-log{margin-top:12px;max-height:110px;overflow-y:auto;text-align:left;font-size:12px;color:var(--mut);background:rgba(0,0,0,.35);padding:9px 11px;border-radius:9px;border:1px solid rgba(255,255,255,.05)}
+.connect-box{margin-top:14px;padding:12px;border-radius:11px;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.35);text-align:left}
+.connect-cmd{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;color:#6ee7b7;background:rgba(0,0,0,.45);padding:8px 10px;border-radius:8px;margin-top:6px;display:flex;justify-content:space-between;align-items:center;gap:8px;word-break:break-all}
+
+/* Public Player Profile Modal */
+.pub-prof-card{
+  background:#0a0d18;border:1px solid rgba(0,229,255,.32);border-radius:20px;overflow:hidden;
+  max-width:740px;width:100%;box-shadow:0 25px 70px rgba(0,0,0,.85);animation:fadeSlide .28s;text-align:left;
+}
+
+.toast{
+  position:fixed;bottom:calc(22px + env(safe-area-inset-bottom,0px));left:50%;
+  transform:translateX(-50%) translateY(110px);background:#121629;border:1px solid rgba(0,229,255,.35);
+  padding:12px 22px;border-radius:12px;font-size:13.5px;font-weight:600;box-shadow:0 12px 32px rgba(0,0,0,.6);transition:.35s;z-index:70;
+}
+.toast.on{transform:translateX(-50%)}
+
+@media(max-width:860px){.srv-grid{grid-template-columns:1fr}}
+@media(max-width:640px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .it{grid-template-columns:36px 1fr auto}.it .x{display:none}
+  .nm{font-size:24px}.slots{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+<header><div class="nav">
+  <div class="brand">
+    <div class="brand-mark">V</div>
+    <div class="logo">VYRON</div>
+    <span class="brand-tag">PRO CIRCUIT</span>
+  </div>
+  <button class="tab" data-t="profile"><span class="nav-hex" id="nav-profile"></span>Профиль</button>
+  <button class="tab" data-t="play"><span class="nav-hex" id="nav-play"></span>Поиск игры</button>
+  <button class="tab" data-t="cup"><span class="nav-hex" id="nav-cup"></span>Турниры</button>
+  <button class="tab" data-t="teams"><span class="nav-hex" id="nav-teams"></span>Топ команд</button>
+  <button class="tab" data-t="world"><span class="nav-hex" id="nav-world"></span>Топ игроков мира</button>
+  <button class="tab" data-t="players"><span class="nav-hex" id="nav-players"></span>Игроки VYRON</button>
+  <button class="tab on" data-t="admin"><span class="nav-hex" id="nav-admin"></span>Админка</button>
+  <button class="snd-btn" id="sndToggle" title="Включить/выключить звуки интерфейса">🔊 Звук</button>
+</div></header>
+
+<main>
+<!-- PROFILE -->
+<section id="profile">
+<div class="pwrap">
+  <div class="banner" id="banner"><label class="btn ghost">Сменить баннер<input type="file" id="bannerIn" accept="image/*" hidden></label></div>
+  <div class="phead">
+    <div class="av" id="av"><b id="avL">P</b><span>Сменить</span></div>
+    <input type="file" id="avIn" accept="image/*" hidden>
+    <div style="flex:1;padding-bottom:4px">
+      <div class="nm" id="nm">Player</div>
+      <div class="elo-strip">
+        <div class="elo-chip" id="profEloChip"></div>
+        <span class="pill">EU</span>
+      </div>
+    </div>
+  </div>
+  <div class="grid" style="padding:0 22px">
+    <div class="card">
+      <h3>Статистика VYRON</h3>
+      <div class="stats" id="myStatsGrid">
+        <div class="stat"><b id="stRating">0.00</b><small>Rating</small></div>
+        <div class="stat"><b id="stWinrate">0%</b><small>Win rate</small></div>
+        <div class="stat"><b id="stKd">0.00</b><small>K/D</small></div>
+        <div class="stat"><b id="stMatches">0</b><small>Матчей</small></div>
+      </div>
+      <h3 style="margin-top:22px">Смена никнейма и ELO</h3>
+      <div class="row"><input id="nick" maxlength="16" placeholder="Новый никнейм" style="flex:1"><button class="btn" id="nickBtn">Сменить</button></div>
+      <div class="msg" id="nickMsg"></div>
+      <div class="row" style="margin-top:6px">
+        <input id="profEloIn" type="number" min="101" max="9999" placeholder="Указать свой ELO (например 1000)" style="flex:1">
+        <button class="btn ghost" id="profEloBtn">Обновить ELO</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Друзья <span class="pill" id="frCount">0</span></h3>
+      <div class="row"><input id="frIn" maxlength="16" placeholder="Ник друга" style="flex:1"><button class="btn" id="frBtn">Добавить</button></div>
+      <div class="list" id="frList" style="margin-top:12px"></div>
+    </div>
+  </div>
+
+  <!-- OWN MATCH HISTORY -->
+  <div style="padding:18px 22px 0">
+    <div class="card">
+      <h3>История матчей</h3>
+      <div class="list" id="myMatchHistory"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- PLAY / VYRON MATCHMAKING -->
+<section id="play">
+<div class="card find">
+  <h2 style="justify-content:center"><span class="sec-badge" id="sec-play"></span>Поиск игры · VYRON Matchmaking</h2>
+  <div class="modes" id="modes">
+    <button class="mode on" data-m="Premier 5v5"><b>Premier 5v5</b><small>Соревновательный · Map Veto</small></button>
+    <button class="mode" data-m="VYRON Ranked"><b>VYRON Ranked</b><small>5v5 · Рейтинговый ELO</small></button>
+    <button class="mode" data-m="Wingman 2v2"><b>Wingman 2v2</b><small>2v2 · Быстрый формат</small></button>
+  </div>
+  <div class="row" style="justify-content:center;margin-bottom:10px">
+    <select id="region">
+      <option value="EU Frankfurt #14">Европа · Frankfurt (128 tick)</option>
+      <option value="EU Stockholm #08">Европа · Stockholm (128 tick)</option>
+      <option value="CIS Warsaw #03">СНГ / Восточная Европа · Warsaw</option>
+      <option value="NA Chicago #11">Сев. Америка · Chicago</option>
+    </select>
+  </div>
+
+  <div class="lobby-box" id="lobbyBox">
+    <div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:8px">
+      <div><b>Лобби VYRON / Пати</b> <span class="pill" id="lobbyCount">1 / 5</span></div>
+      <div class="row" style="flex-wrap:wrap">
+        <button class="btn ghost" id="inviteAllBtn" style="padding:7px 13px;font-size:12.5px">+ Пригласить всех друзей</button>
+        <button class="btn ghost" id="clearLobbyBtn" style="padding:7px 13px;font-size:12.5px">Очистить</button>
+      </div>
+    </div>
+    <div class="slots" id="lobbySlots"></div>
+  </div>
+
+  <div class="radar" id="radar"></div>
+  <div class="timer" id="timer">00:00</div>
+  <div class="msg" id="pmsg">Собери пати до 5 человек, выбери режим и нажми «Найти игру»</div><br>
+  <button class="btn" id="playBtn" style="font-size:16px;padding:15px 46px;letter-spacing:.8px">▶ НАЙТИ ИГРУ</button>
+</div>
+</section>
+
+<!-- CUP / TOURNAMENTS -->
+<section id="cup">
+  <h2><span class="sec-badge" id="sec-cup"></span>Турниры VYRON · Сетки и чемпионаты</h2>
+  <div class="cup-grid" id="cupGrid"></div>
+</section>
+
+<!-- TEAMS -->
+<section id="teams">
+  <h2><span class="sec-badge" id="sec-teams"></span>Топ команд <small style="color:var(--mut);font-size:13px;font-family:'Inter',sans-serif;text-transform:none;font-weight:500">· рейтинг VYRON World Ranking</small></h2>
+  <div class="list" id="tl"></div>
+</section>
+
+<!-- WORLD PRO PLAYERS -->
+<section id="world">
+  <h2><span class="sec-badge" id="sec-world"></span>Топ игроков мира <small style="color:var(--mut);font-size:13px;font-family:'Inter',sans-serif;text-transform:none;font-weight:500">· рейтинг про-сцены и киберспортсменов (нажми на игрока для профиля)</small></h2>
+  <div class="list" id="wl"></div>
+</section>
+
+<!-- VYRON LADDER PLAYERS -->
+<section id="players">
+  <h2><span class="sec-badge" id="sec-players"></span>Игроки VYRON <small style="color:var(--mut);font-size:13px;font-family:'Inter',sans-serif;text-transform:none;font-weight:500">· авто-рейтинг по ELO (чем больше ELO, тем выше место · нажми на игрока для профиля)</small></h2>
+  <div class="list" id="pl"></div>
+</section>
+
+<!-- ADMIN -->
+<section id="admin" class="on">
+  <div class="card">
+    <h2><span class="sec-badge" id="sec-admin"></span>Админка · Панель управления VYRON</h2>
+    <div class="pill" style="color:var(--ok);border-color:rgba(16,185,129,.35)">Администратор: NeonSilentAce · активная сессия</div>
+    <p class="msg">Управление командами, мировым рейтингом киберспортсменов, турнирами, блокировками и ладдером игроков VYRON.</p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Блокировка игрока</h3>
+      <div class="row"><input id="banNick" maxlength="24" placeholder="Ник игрока" style="flex:1"></div>
+      <div class="row" style="margin-top:10px">
+        <select id="banDuration" style="flex:1">
+          <option value="1">1 час</option><option value="6">6 часов</option><option value="24">1 день</option>
+          <option value="168">7 дней</option><option value="720">30 дней</option><option value="8760">1 год</option>
+          <option value="0">Навсегда</option><option value="custom">Свой срок (часы)</option>
+        </select>
+      </div>
+      <div class="row" id="customBanRow" style="display:none;margin-top:10px"><input id="customBanHours" type="number" min="1" max="87600" placeholder="Срок в часах" style="flex:1"></div>
+      <div class="row" style="margin-top:10px"><input id="banReason" maxlength="100" placeholder="Причина (например, читы)" style="flex:1"></div>
+      <button class="btn" id="banBtn" style="margin-top:12px">Выдать бан</button>
+      <div class="msg" id="banMsg"></div>
+    </div>
+    <div class="card">
+      <h3>Активные баны</h3>
+      <div id="banList" class="list"></div>
+    </div>
+  </div>
+
+  <!-- TEAMS EDITOR -->
+  <div class="card" style="margin-top:18px">
+    <h3>Управление командами (5 игроков + 1 тренер)</h3>
+    <p class="msg">Добавляй свои команды, указывай 5 игроков, 1 тренера и управляй их позицией.</p>
+
+    <div class="team-adm-card" style="margin-bottom:14px;border-color:rgba(0,229,255,.3)">
+      <b style="display:block;margin-bottom:10px;color:var(--c)">+ Добавить команду в топ</b>
+      <div class="row" style="flex-wrap:wrap">
+        <input id="newTeamName" maxlength="24" placeholder="Название команды" style="flex:2;min-width:150px">
+        <input id="newTeamCountry" maxlength="6" placeholder="Регион (EU/UA)" style="width:110px">
+        <input id="newTeamPoints" type="number" min="0" value="1000" placeholder="Очки" style="width:100px">
+      </div>
+      <div class="roster-grid">
+        <input id="newP1" maxlength="20" placeholder="Игрок 1">
+        <input id="newP2" maxlength="20" placeholder="Игрок 2">
+        <input id="newP3" maxlength="20" placeholder="Игрок 3">
+        <input id="newP4" maxlength="20" placeholder="Игрок 4">
+        <input id="newP5" maxlength="20" placeholder="Игрок 5">
+        <input id="newCoach" maxlength="20" placeholder="Тренер" style="border-color:rgba(245,158,11,.45)">
+      </div>
+      <button class="btn" id="addTeamBtn" style="margin-top:12px">Добавить команду</button>
+    </div>
+
+    <div id="teamAdmin" class="list"></div>
+  </div>
+
+  <!-- WORLD PRO PLAYERS EDITOR (ONLY WORLD PROS CAN BE ADDED HERE) -->
+  <div class="card" style="margin-top:18px">
+    <h3>Управление топом игроков мира (Киберспортсмены)</h3>
+    <p class="msg">В админке можно добавлять и редактировать только киберспортсменов для вкладки «Топ игроков мира».</p>
+    <div class="row" style="flex-wrap:wrap;margin-bottom:12px">
+      <input id="newWPlNick" maxlength="20" placeholder="Ник киберспортсмена" style="flex:2;min-width:140px">
+      <input id="newWPlTeam" maxlength="20" placeholder="Команда (NAVI / Spirit)" style="flex:1.4;min-width:120px">
+      <input id="newWPlCountry" maxlength="6" placeholder="Страна (UA)" style="width:95px">
+      <input id="newWPlRating" maxlength="5" value="1.25" placeholder="Rating" style="width:85px">
+      <input id="newWPlPoints" type="number" min="0" value="950" placeholder="Очки HLTV/Pro" style="width:115px">
+      <button class="btn" id="addWPlBtn">Добавить киберспортсмена</button>
+    </div>
+    <div id="worldPlayerAdmin" class="list"></div>
+  </div>
+
+  <!-- VYRON LADDER PLAYERS MODERATION (NO ADD, NO DELETE — ONLY BAN OR CHANGE ELO) -->
+  <div class="card" style="margin-top:18px">
+    <h3>Модерация игроков VYRON (Ладдер ELO)</h3>
+    <p class="msg">Игроки VYRON ранжируются автоматически по ELO (чем выше ELO, тем выше позиция). Удалять игроков вручную нельзя — доступна только блокировка (Бан) или корректировка ELO.</p>
+    <div id="vyronLadderAdmin" class="list"></div>
+    <div class="elo-legend" id="eloLegend"></div>
+  </div>
+
+  <!-- TOURNAMENTS EDITOR -->
+  <div class="card" style="margin-top:18px">
+    <h3>Управление турнирами VYRON</h3>
+    <p class="msg">Добавляй новые турниры, указывай формат, призовой фонд, статус и количество слотов или удаляй завершённые.</p>
+    <div class="row" style="flex-wrap:wrap;margin-bottom:12px">
+      <input id="newCupTitle" maxlength="40" placeholder="Название турнира (напр. VYRON Open #13)" style="flex:2;min-width:170px">
+      <input id="newCupFormat" maxlength="32" placeholder="Формат (5v5 · Single Elim)" style="flex:1;min-width:140px">
+      <input id="newCupPrize" maxlength="16" placeholder="Призовой ($10,000)" style="width:130px">
+      <input id="newCupStatus" maxlength="24" value="Регистрация открыта" placeholder="Статус" style="width:165px">
+      <input id="newCupSlots" maxlength="20" value="0 / 16 команд" placeholder="Слоты" style="width:130px">
+      <button class="btn" id="addCupBtn">Добавить турнир</button>
+    </div>
+    <div id="cupAdmin" class="list"></div>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <h3>Системные действия</h3>
+    <button class="btn ghost" id="clearBans">Очистить баны</button>
+    <button class="btn ghost" id="exportAdmin" style="margin-left:8px">Экспорт JSON</button>
+  </div>
+</section>
+</main>
+
+<!-- MATCH FOUND ACCEPT MODAL -->
+<div class="modal" id="modal"><div class="card">
+  <div class="srv-badge" style="margin-bottom:10px">● VYRON SERVER READY</div>
+  <h2 style="justify-content:center">Матч найден!</h2>
+  <p id="mi" style="color:var(--mut)"></p>
+  <p style="font-family:'Rajdhani',sans-serif;font-size:44px;font-weight:800;margin:6px;color:var(--c)" id="cd">10</p>
+  <div class="row" style="justify-content:center">
+    <button class="btn" id="acc">Принять матч</button>
+    <button class="btn ghost" id="dec">Отклонить</button>
+  </div>
+</div></div>
+
+<!-- INVITE FRIENDS MODAL -->
+<div class="modal" id="inviteModal"><div class="card" style="text-align:left">
+  <div class="row" style="justify-content:space-between;margin-bottom:10px">
+    <h3 style="margin:0">Пригласить друзей в лобби</h3>
+    <button class="btn ghost" id="closeInviteModal" style="padding:6px 11px">✕</button>
+  </div>
+  <p class="msg" style="margin-top:0">Максимум 5 игроков в лобби VYRON (включая тебя).</p>
+  <div id="inviteFriendsList" class="list" style="max-height:260px;overflow-y:auto"></div>
+  <div class="row" style="margin-top:14px;justify-content:space-between">
+    <button class="btn" id="modalInviteAllBtn">Пригласить всех</button>
+    <button class="btn ghost" id="doneInviteBtn">Готово</button>
+  </div>
+</div></div>
+
+<!-- PUBLIC PLAYER PROFILE MODAL -->
+<div class="modal" id="playerProfileModal">
+  <div class="pub-prof-card">
+    <div class="banner" id="pubBanner" style="height:155px">
+      <button class="btn ghost" id="closePubProf" style="position:absolute;right:14px;top:14px;z-index:3;padding:7px 12px">✕ Закрыть</button>
+    </div>
+    <div class="phead" style="margin-top:-48px">
+      <div class="av" id="pubAv" style="width:96px;height:96px;font-size:40px;cursor:default"></div>
+      <div style="flex:1;padding-bottom:4px">
+        <div class="nm" id="pubName" style="font-size:28px">Player</div>
+        <div class="elo-strip" id="pubEloStrip"></div>
+      </div>
+      <div id="pubActionWrap"></div>
+    </div>
+    <div style="padding:18px 22px 22px">
+      <div class="card" style="margin-bottom:14px">
+        <h3>Статистика игрока</h3>
+        <div class="stats" id="pubStatsGrid"></div>
+      </div>
+      <div class="card">
+        <h3>История матчей</h3>
+        <div class="list" id="pubMatchHistory" style="max-height:240px;overflow-y:auto"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVER MATCH ROOM & MAP VETO MODAL -->
+<div class="modal" id="serverModal">
+  <div class="server-card">
+    <div class="srv-top">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <span class="srv-badge" id="srvStatusBadge">● СЕРВЕР ВЫДЕЛЕН · 128 TICK</span>
+          <span class="pill" id="srvIdTag">VYRON-EU-8492</span>
+          <span class="pill" id="srvModeTag">Premier 5v5</span>
+        </div>
+        <div style="font-size:12.5px;color:var(--mut);margin-top:6px" id="srvLocationInfo">Локация: EU Frankfurt #14 · Античит VYRON Shield активен</div>
+      </div>
+      <div class="row" style="flex-wrap:wrap">
+        <button class="btn" id="simFinishBtn" style="padding:8px 14px;font-size:12.5px;display:none">Сыграть матч (записать результат)</button>
+        <button class="btn danger" id="leaveServerBtn" style="padding:8px 14px;font-size:12.5px">Покинуть сервер</button>
+      </div>
+    </div>
+
+    <div class="srv-grid">
+      <!-- TEAM A -->
+      <div class="team-box" id="teamABox">
+        <div class="row" style="justify-content:space-between">
+          <b style="color:var(--c);font-family:'Rajdhani',sans-serif;font-size:18px;letter-spacing:.5px">TEAM ALPHA</b>
+          <span class="pill" id="teamAAvgElo" style="margin:0">AVG ELO 1000</span>
+        </div>
+        <div id="teamAList"></div>
+      </div>
+
+      <!-- MAP VETO CENTER -->
+      <div class="veto-center">
+        <div class="turn-banner" id="vetoTurnBanner">Определение капитанов...</div>
+        <div class="map-pool" id="mapPool"></div>
+        <div class="veto-log" id="vetoLog"></div>
+        <div class="connect-box" id="connectBox" style="display:none">
+          <b style="color:#34d399;font-size:13.5px">Карта определена! Сервер готов к подключению:</b>
+          <div class="connect-cmd">
+            <span id="connectStr">connect 185.240.112.48:27015; password vyron</span>
+            <button class="btn ghost" id="copyConnectBtn" style="padding:5px 10px;font-size:11.5px;flex-shrink:0">Копировать</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TEAM B -->
+      <div class="team-box" id="teamBBox">
+        <div class="row" style="justify-content:space-between">
+          <b style="color:var(--a);font-family:'Rajdhani',sans-serif;font-size:18px;letter-spacing:.5px">TEAM OMEGA</b>
+          <span class="pill" id="teamBAvgElo" style="margin:0">AVG ELO 1000</span>
+        </div>
+        <div id="teamBList"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const KEY="vyron_v6",DAY=864e5;
+
+// ==========================================
+// WEB AUDIO SYNTHESIZER FOR UI SOUND EFFECTS
+// ==========================================
+const SFX={
+  ctx:null,
+  muted:false,
+  ensure(){
+    if(this.muted)return null;
+    if(!this.ctx){
+      const AC=window.AudioContext||window.webkitAudioContext;
+      if(AC)this.ctx=new AC();
+    }
+    if(this.ctx&&this.ctx.state==="suspended")this.ctx.resume().catch(()=>{});
+    return this.ctx;
+  },
+  tone(freq,dur,type="sine",gain=0.07,delay=0,endFreq=null){
+    const c=this.ensure();if(!c)return;
+    const t=c.currentTime+delay;
+    const o=c.createOscillator(),g=c.createGain();
+    o.type=type;
+    o.frequency.setValueAtTime(freq,t);
+    if(endFreq)o.frequency.exponentialRampToValueAtTime(endFreq,t+dur);
+    g.gain.setValueAtTime(0.0001,t);
+    g.gain.linearRampToValueAtTime(gain,t+0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+    o.connect(g);g.connect(c.destination);
+    o.start(t);o.stop(t+dur+0.02);
+  },
+  click(){this.tone(540,0.06,"triangle",0.055,0,340)},
+  tab(){this.tone(420,0.09,"sine",0.06,0,660)},
+  partyAdd(){
+    this.tone(523.25,0.11,"triangle",0.07,0);
+    this.tone(659.25,0.11,"triangle",0.07,0.07);
+    this.tone(783.99,0.16,"triangle",0.08,0.14);
+  },
+  partyKick(){
+    this.tone(420,0.11,"sawtooth",0.05,0);
+    this.tone(280,0.15,"sawtooth",0.05,0.08);
+  },
+  searchStart(){
+    this.tone(330,0.12,"sine",0.06,0,580);
+    this.tone(580,0.16,"triangle",0.06,0.09,780);
+  },
+  matchFound(){
+    [523.25,659.25,783.99,1046.5].forEach((f,idx)=>{
+      this.tone(f,0.22,"triangle",0.09,idx*0.09);
+      this.tone(f*0.5,0.24,"sine",0.06,idx*0.09);
+    });
+  },
+  accept(){
+    this.tone(587.33,0.14,"sine",0.08,0);
+    this.tone(880,0.24,"triangle",0.09,0.09);
+  },
+  banMap(){
+    this.tone(240,0.16,"sawtooth",0.065,0,130);
+  },
+  mapPicked(){
+    this.tone(440,0.15,"triangle",0.08,0);
+    this.tone(659.25,0.15,"triangle",0.08,0.1);
+    this.tone(880,0.32,"triangle",0.1,0.2);
+  },
+  banUser(){
+    this.tone(190,0.22,"sawtooth",0.075,0,95);
+    this.tone(140,0.25,"square",0.05,0.12,80);
+  },
+  error(){
+    this.tone(220,0.12,"sawtooth",0.055,0);
+    this.tone(180,0.15,"sawtooth",0.055,0.09);
+  }
+};
+
+// Global click listener for buttons/selects
+document.addEventListener("click",e=>{
+  if(e.target.closest(".tab")||e.target.closest("#sndToggle"))return;
+  if(e.target.closest("button,.mode,.slot.empty,.clickable-nick"))SFX.click();
+});
+
+// ==========================================
+// HEXAGONAL NEON SVG ICONS (WITH WORLD GLOBE)
+// ==========================================
+function renderHexNavIcon(type){
+  const uid=`ico_${type}_${Math.random().toString(36).slice(2,6)}`;
+  const frame=`
+    <defs>
+      <linearGradient id="${uid}_n" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#ff8c24"/>
+        <stop offset="55%" stop-color="#ff5a00"/>
+        <stop offset="100%" stop-color="#ffb347"/>
+      </linearGradient>
+      <linearGradient id="${uid}_g" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#fde047"/>
+        <stop offset="100%" stop-color="#ea580c"/>
+      </linearGradient>
+      <linearGradient id="${uid}_m" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#e5e7eb"/>
+        <stop offset="100%" stop-color="#6b7280"/>
+      </linearGradient>
+    </defs>
+    <polygon points="32,14 49,24 49,42 32,52 15,42 15,24" fill="rgba(10,12,18,0.92)"/>
+    <polyline points="17,23 32,14 47,23" fill="none" stroke="url(#${uid}_m)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="17,43 32,52 47,43" fill="none" stroke="url(#${uid}_m)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="10,25 10,41 16,45" fill="none" stroke="url(#${uid}_n)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="54,25 54,41 48,45" fill="none" stroke="url(#${uid}_n)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  `;
+  let inner="";
+  if(type==="profile"){
+    inner=`
+      <circle cx="32" cy="26.5" r="5.3" fill="#e5e7eb"/>
+      <path d="M22,40.5 C22,35.2 26.2,32.5 32,32.5 C37.8,32.5 42,35.2 42,40.5 Z" fill="#d1d5db"/>
+    `;
+  }else if(type==="play"){
+    inner=`
+      <path d="M21,29.5 C21.8,26.8 24.2,26 26.5,27.5 L37.5,27.5 C39.8,26 42.2,26.8 43,29.5 L44.3,35.8 C44.7,38.2 42.2,39.8 40.2,38.3 L37.2,35.8 L26.8,35.8 L23.8,38.3 C21.8,39.8 19.3,38.2 19.7,35.8 Z" fill="#e5e7eb"/>
+      <rect x="24.2" y="30.8" width="4.4" height="1.6" rx="0.6" fill="#111827"/>
+      <rect x="25.6" y="29.4" width="1.6" height="4.4" rx="0.6" fill="#111827"/>
+      <circle cx="37.8" cy="30.2" r="1.3" fill="#111827"/>
+      <circle cx="39.8" cy="31.8" r="1.3" fill="#111827"/>
+      <circle cx="35.8" cy="31.8" r="1.3" fill="#111827"/>
+      <circle cx="37.8" cy="33.4" r="1.3" fill="#111827"/>
+    `;
+  }else if(type==="cup"){
+    inner=`
+      <path d="M24,24 L40,24 L38.6,33.2 C38.1,36.1 35.4,37.8 32,37.8 C28.6,37.8 25.9,36.1 25.4,33.2 Z" fill="#e5e7eb"/>
+      <path d="M24,25.5 L20.5,25.5 C20.5,29.5 22.4,31.6 25.2,32.2" fill="none" stroke="#d1d5db" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M40,25.5 L43.5,25.5 C43.5,29.5 41.6,31.6 38.8,32.2" fill="none" stroke="#d1d5db" stroke-width="2.2" stroke-linecap="round"/>
+      <rect x="30.4" y="37.8" width="3.2" height="3.2" fill="#9ca3af"/>
+      <rect x="27" y="41" width="10" height="2" rx="1" fill="#d1d5db"/>
+    `;
+  }else if(type==="teams"){
+    inner=`
+      <polygon points="24.5,14.5 27.8,8.5 32,13 36.2,8.5 39.5,14.5" fill="url(#${uid}_g)"/>
+      <circle cx="32" cy="27.5" r="4.3" fill="#f3f4f6"/>
+      <path d="M24.5,40.5 C24.5,35.8 27.8,33.4 32,33.4 C36.2,33.4 39.5,35.8 39.5,40.5 Z" fill="#e5e7eb"/>
+      <circle cx="22.5" cy="29.5" r="3.2" fill="#9ca3af"/>
+      <path d="M17.5,39.8 C17.5,36.5 19.8,34.6 22.8,34.6" fill="none" stroke="#9ca3af" stroke-width="2.6" stroke-linecap="round"/>
+      <circle cx="41.5" cy="29.5" r="3.2" fill="#9ca3af"/>
+      <path d="M46.5,39.8 C46.5,36.5 44.2,34.6 41.2,34.6" fill="none" stroke="#9ca3af" stroke-width="2.6" stroke-linecap="round"/>
+    `;
+  }else if(type==="world"){
+    // Futuristic metallic globe in hexagonal neon orange frame (matches user attached image)
+    inner=`
+      <circle cx="32" cy="33" r="10.5" fill="none" stroke="url(#${uid}_m)" stroke-width="1.8"/>
+      <path d="M26.5,25.5 C28,25 30,25.5 30.5,27 C31,28.5 29,29.5 28.5,31 C28,32.5 30.5,34 31,36 C31.5,38 29.5,40.5 28,41 C26.5,39.5 25,36.5 25.5,34 C26,32 24.5,30 25,28 Z" fill="url(#${uid}_m)"/>
+      <path d="M34.5,26.5 C36.5,26 38.5,27.5 39,29.5 C39.5,31.5 38,32.5 38.5,34.5 C39,36.5 37.5,39.5 36,40.5 C35,39 34.5,36.5 33.5,35 C32.5,33.5 33.5,31 34.5,29.5 Z" fill="url(#${uid}_m)"/>
+    `;
+  }else if(type==="players"){
+    inner=`
+      <polygon points="34,20 24,33 31,33 29,44 40,30 33,30" fill="url(#${uid}_g)"/>
+    `;
+  }else if(type==="admin"){
+    inner=`
+      <path d="M32,22.5 L40.5,25.8 L40.5,33.5 C40.5,38.2 36.8,41.6 32,43.2 C27.2,41.6 23.5,38.2 23.5,33.5 L23.5,25.8 Z" fill="#6b7280"/>
+      <path d="M32,22.5 L32,43.2 C27.2,41.6 23.5,38.2 23.5,33.5 L23.5,25.8 Z" fill="#f3f4f6"/>
+    `;
+  }
+  return `<svg viewBox="0 0 64 60" xmlns="http://www.w3.org/2000/svg">${frame}${inner}</svg>`;
+}
+
+function mountNavAndSectionIcons(){
+  const map={profile:"profile",play:"play",cup:"cup",teams:"teams",world:"world",players:"players",admin:"admin"};
+  Object.entries(map).forEach(([sec,type])=>{
+    const navEl=$("#nav-"+sec);
+    if(navEl)navEl.innerHTML=renderHexNavIcon(type);
+    const secEl=$("#sec-"+sec);
+    if(secEl)secEl.innerHTML=renderHexNavIcon(type);
+  });
+}
+
+// ==========================================
+// ELO -> LEVEL (1-10)
+// ==========================================
+const ELO_RANGES=[
+  {lvl:1,min:101,max:350,label:"101 – 350"},
+  {lvl:2,min:351,max:500,label:"351 – 500"},
+  {lvl:3,min:501,max:750,label:"501 – 750"},
+  {lvl:4,min:751,max:1000,label:"751 – 1000"},
+  {lvl:5,min:1001,max:1150,label:"1001 – 1150"},
+  {lvl:6,min:1151,max:1300,label:"1151 – 1300"},
+  {lvl:7,min:1301,max:1500,label:"1301 – 1500"},
+  {lvl:8,min:1501,max:1750,label:"1501 – 1750"},
+  {lvl:9,min:1751,max:1900,label:"1751 – 1900"},
+  {lvl:10,min:1901,max:Infinity,label:"1901+"}
+];
+
+function getLevelFromElo(elo){
+  const e=Math.max(101,Number(elo)||101);
+  if(e<=350)return 1;
+  if(e<=500)return 2;
+  if(e<=750)return 3;
+  if(e<=1000)return 4;
+  if(e<=1150)return 5;
+  if(e<=1300)return 6;
+  if(e<=1500)return 7;
+  if(e<=1750)return 8;
+  if(e<=1900)return 9;
+  return 10;
+}
+
+const LVL_PALETTES={
+  1:{top:"#7d828c",bot:"#b8bec9",side:"#9da3ae",glow:"rgba(184,190,201,.35)"},
+  2:{top:"#858a94",bot:"#9ae072",side:"#9ca3af",glow:"rgba(154,224,114,.42)"},
+  3:{top:"#858a94",bot:"#59d8ff",side:"#59d8ff",glow:"rgba(89,216,255,.48)"},
+  4:{top:"#9ca3af",bot:"#3b82f6",side:"#3b82f6",glow:"rgba(59,130,246,.5)"},
+  5:{top:"#9467e8",bot:"#a855f7",side:"#a855f7",glow:"rgba(168,85,247,.52)"},
+  6:{top:"#8b5cf6",bot:"#9333ea",side:"#a855f7",glow:"rgba(147,51,234,.58)"},
+  7:{top:"#f43f5e",bot:"#fb7185",side:"#f43f5e",glow:"rgba(244,63,94,.55)"},
+  8:{top:"#ef4444",bot:"#ff3b30",side:"#ff3b30",glow:"rgba(255,59,48,.6)"},
+  9:{top:"#f97316",bot:"#ff7a1a",side:"#ff7a1a",glow:"rgba(255,122,26,.6)"},
+  10:{top:"#f59e0b",bot:"#fbbf24",side:"#fbbf24",glow:"rgba(251,191,36,.72)"}
+};
+
+function renderLevelBadge(lvl,size=32){
+  const L=Math.min(10,Math.max(1,Number(lvl)||1));
+  const p=LVL_PALETTES[L];
+  const uid=`lv${L}_${Math.random().toString(36).slice(2,7)}`;
+  const crown=L===10?`<polygon points="22,12 25.5,5.5 30,10 34.5,5.5 38,12" fill="url(#${uid}_gold)" stroke="#fde68a" stroke-width="0.6"/>`:"";
+  const sides=L<=4
+    ? `<polygon points="7,23 11,26 11,34 7,37" fill="${p.side}"/><polygon points="53,23 49,26 49,34 53,37" fill="${p.side}"/>`
+    : `<polyline points="9,21 9,37 15,41" fill="none" stroke="${p.side}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+       <polyline points="51,21 51,37 45,41" fill="none" stroke="${p.side}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>`;
+
+  return `<span class="lvl-badge" style="width:${size}px;height:${size}px;filter:drop-shadow(0 0 6px ${p.glow})" title="Уровень ${L}">
+    <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="${uid}_gold" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#fde047"/>
+          <stop offset="100%" stop-color="#d97706"/>
+        </linearGradient>
+      </defs>
+      <polygon points="30,13 46,22.5 46,38.5 30,48 14,38.5 14,22.5" fill="rgba(10,12,20,0.88)"/>
+      ${crown}
+      <polyline points="15,21 30,12 45,21" fill="none" stroke="${p.top}" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+      ${sides}
+      <polyline points="15,39 30,48 45,39" fill="none" stroke="${p.bot}" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="30" y="36" text-anchor="middle" fill="#f8fafc" font-family="'Rajdhani',sans-serif" font-weight="800" font-size="${L===10?18:19}" letter-spacing="-0.5">${L}</text>
+    </svg>
+  </span>`;
+}
+
+// ==========================================
+// AVATAR GENERATOR (SVG DATA URI + CUSTOM UPLOAD)
+// ==========================================
+const AVATAR_GRADIENTS=[
+  ["#ff4655","#7c3aed"],["#00e5ff","#2563eb"],["#f59e0b","#ef4444"],
+  ["#10b981","#059669"],["#8b5cf6","#ec4899"],["#06b6d4","#6366f1"]
+];
+function getPlayerAvatar(nick,customAv=""){
+  if(customAv)return customAv;
+  const s=String(nick||"P");
+  let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;
+  const [c1,c2]=AVATAR_GRADIENTS[h%AVATAR_GRADIENTS.length];
+  const letter=s[0].toUpperCase().replace(/[^A-ZА-Я0-9]/g,"V");
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+    <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs>
+    <rect width="96" height="96" rx="18" fill="url(#g)"/>
+    <circle cx="48" cy="48" r="40" fill="rgba(6,7,13,0.22)"/>
+    <text x="48" y="61" text-anchor="middle" fill="#ffffff" font-family="Arial,sans-serif" font-weight="800" font-size="40">${letter}</text>
+  </svg>`;
+  return "data:image/svg+xml;utf8,"+encodeURIComponent(svg);
+}
+
+// ==========================================
+// STATE & INITIAL ZEROED STATS
+// ==========================================
+const DEFAULT_WORLD_PROS=[
+  {nick:"s1mple",team:"NAVI",country:"UA",rating:"1.29",points:1180,elo:2640,stats:{rating:"0.00",winrate:"0%",kd:"0.00",matches:0},history:[]},
+  {nick:"ZywOo",team:"Vitality",country:"FR",rating:"1.32",points:1210,elo:2710,stats:{rating:"0.00",winrate:"0%",kd:"0.00",matches:0},history:[]},
+  {nick:"donk",team:"Spirit",country:"RU",rating:"1.35",points:1240,elo:2790,stats:{rating:"0.00",winrate:"0%",kd:"0.00",matches:0},history:[]},
+  {nick:"m0NESY",team:"G2",country:"RU",rating:"1.28",points:1165,elo:2610,stats:{rating:"0.00",winrate:"0%",kd:"0.00",matches:0},history:[]},
+  {nick:"NiKo",team:"Falcons",country:"BA",rating:"1.22",points:1090,elo:2490,stats:{rating:"0.00",winrate:"0%",kd:"0.00",matches:0},history:[]}
+];
+
+const DEFAULT_VYRON_PLAYERS=[
+  {nick:"Kairo",country:"UA",elo:1420,stats:{rating:"0.00",winrate:"0%",kd:"0.00",matches:0},history:[]},
+  {nick:"Vexen",country:"PL",elo:1690,stats:{rating:"0.00",winrate:"0%",kd:"0.00",matches:0},history:[]},
+  {nick:"RiftWalker",country:"DE",elo:1880,stats:{rating:"0.00",winrate:"0%",kd:"0.00",matches:0},history:[]},
+  {nick:"Zedra",country:"SE",elo:1210,stats:{rating:"0.00",winrate:"0%",kd:"0.00",matches:0},history:[]},
+  {nick:"Nyx_CS",country:"UA",elo:2010,stats:{rating:"0.00",winrate:"0%",kd:"0.00",matches:0},history:[]}
+];
+
+const DEFAULT_CUPS=[
+  {id:"vyron-open-5v5",title:"VYRON Open Cup #12",format:"5v5 · Double Elimination",prize:"$15,000",status:"Регистрация открыта",slots:"24 / 32 команд"},
+  {id:"vyron-wingman-2v2",title:"VYRON Wingman Sprint",format:"2v2 · Single Elimination",prize:"$3,500",status:"Скоро старт",slots:"12 / 16 дуэтов"},
+  {id:"vyron-masters-eu",title:"VYRON Masters EU",format:"5v5 · LAN / Online Finals",prize:"$50,000",status:"Квалификации",slots:"8 / 8 команд"}
+];
+
+let S={
+  nick:"Player",
+  nickAt:0,
+  elo:1000,
+  av:"",
+  ban:"",
+  myStats:{rating:"0.00",winrate:"0%",kd:"0.00",matches:0},
+  myHistory:[],
+  friends:[],
+  lobby:[],
+  bans:[],
+  teams:[],
+  worldPlayers:null,
+  players:null,
+  cups:null,
+  joinedCups:[],
+  soundMuted:false,
+  adminUser:"NeonSilentAce",
+  adminLoggedIn:true
+};
+
+try{
+  const saved=JSON.parse(localStorage.getItem(KEY)||"null");
+  if(saved&&typeof saved==="object")Object.assign(S,saved);
+}catch(e){}
+
+S.elo=Math.max(101,Number(S.elo)||1000);
+if(!S.myStats||typeof S.myStats!=="object")S.myStats={rating:"0.00",winrate:"0%",kd:"0.00",matches:0};
+if(!Array.isArray(S.myHistory))S.myHistory=[];
+S.friends=Array.isArray(S.friends)?S.friends:[];
+S.lobby=Array.isArray(S.lobby)?S.lobby.slice(0,4):[];
+S.bans=Array.isArray(S.bans)?S.bans:[];
+S.teams=Array.isArray(S.teams)?S.teams:[];
+if(!Array.isArray(S.worldPlayers))S.worldPlayers=DEFAULT_WORLD_PROS.map(x=>JSON.parse(JSON.stringify(x)));
+if(!Array.isArray(S.players))S.players=DEFAULT_VYRON_PLAYERS.map(x=>JSON.parse(JSON.stringify(x)));
+if(!Array.isArray(S.cups))S.cups=DEFAULT_CUPS.map(x=>({...x}));
+S.joinedCups=Array.isArray(S.joinedCups)?S.joinedCups:[];
+SFX.muted=!!S.soundMuted;
+
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=t=>String(t||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.i);toast.i=setTimeout(()=>e.classList.remove("on"),2600)}
+
+// Sound toggle button
+function updateSoundBtn(){
+  const b=$("#sndToggle");
+  if(!b)return;
+  b.textContent=SFX.muted?"🔇 Без звука":"🔊 Звук";
+  b.classList.toggle("muted",SFX.muted);
+}
+$("#sndToggle").onclick=()=>{
+  SFX.muted=!SFX.muted;
+  S.soundMuted=SFX.muted;
+  save();updateSoundBtn();
+  if(!SFX.muted)SFX.tab();
+};
+
+// Navigation tabs with sound
+$$(".tab").forEach(b=>b.onclick=()=>{
+  SFX.tab();
+  $$(".tab,section").forEach(x=>x.classList.remove("on"));
+  b.classList.add("on");
+  $("#"+b.dataset.t).classList.add("on");
+});
+
+function readImg(file,cb){
+  if(!file)return;
+  if(file.size>3e6){SFX.error();return toast("Файл больше 3 МБ")}
+  const r=new FileReader();r.onload=()=>cb(r.result);r.readAsDataURL(file);
+}
+
+// ==========================================
+// PUBLIC PLAYER PROFILE INSPECTOR
+// ==========================================
+function ensurePlayerRecord(nick,defaults={}){
+  if(nick.toLowerCase()===S.nick.toLowerCase()){
+    return {
+      nick:S.nick,
+      country:"EU",
+      elo:S.elo,
+      av:S.av,
+      stats:S.myStats,
+      history:S.myHistory,
+      isSelf:true
+    };
+  }
+  const wp=S.worldPlayers.find(p=>p.nick.toLowerCase()===nick.toLowerCase());
+  if(wp){
+    if(!wp.stats)wp.stats={rating:"0.00",winrate:"0%",kd:"0.00",matches:0};
+    if(!Array.isArray(wp.history))wp.history=[];
+    return {
+      nick:wp.nick,
+      country:wp.country||"EU",
+      team:wp.team||"",
+      elo:wp.elo||2500,
+      av:wp.av||"",
+      stats:wp.stats,
+      history:wp.history,
+      isPro:true
+    };
+  }
+  let vp=S.players.find(p=>p.nick.toLowerCase()===nick.toLowerCase());
+  if(!vp){
+    vp={
+      nick,
+      country:defaults.country||"EU",
+      elo:defaults.elo||1000,
+      stats:{rating:"0.00",winrate:"0%",kd:"0.00",matches:0},
+      history:[]
+    };
+    S.players.push(vp);
+    save();
+  }
+  if(!vp.stats)vp.stats={rating:"0.00",winrate:"0%",kd:"0.00",matches:0};
+  if(!Array.isArray(vp.history))vp.history=[];
+  return {
+    nick:vp.nick,
+    country:vp.country||"EU",
+    elo:vp.elo||1000,
+    av:vp.av||"",
+    stats:vp.stats,
+    history:vp.history
+  };
+}
+
+function renderMatchHistoryHtml(history){
+  if(!history||!history.length){
+    return '<div class="empty-state" style="padding:22px"><b>История матчей пуста</b>Игрок ещё не сыграл ни одного матча на VYRON.</div>';
+  }
+  return history.map(m=>`
+    <div class="mh-item ${m.win?"mh-win":"mh-loss"}">
+      <div style="display:flex;align-items:center;gap:8px">
+        <span class="mh-res">${m.win?"ПОБЕДА":"ПОРАЖЕНИЕ"}</span>
+        <b>${esc(m.map)}</b>
+        <small style="color:var(--mut)">(${esc(m.mode)})</small>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px">
+        <span>Счёт: <b>${esc(m.score)}</b></span>
+        <span>K/D: <b>${esc(m.kd)}</b></span>
+        <span class="${m.eloDelta>=0?"up":"dn"}">${m.eloDelta>=0?"+"+m.eloDelta:m.eloDelta} ELO</span>
+        <small style="color:var(--mut)">${esc(m.date)}</small>
+      </div>
+    </div>
+  `).join("");
+}
+
+function openPlayerProfile(nick){
+  SFX.click();
+  const prof=ensurePlayerRecord(nick);
+  const lvl=getLevelFromElo(prof.elo);
+  const avUrl=getPlayerAvatar(prof.nick,prof.av);
+  $("#pubAv").style.backgroundImage=`url("${avUrl}")`;
+  $("#pubAv").textContent="";
+  $("#pubName").innerHTML=`${esc(prof.nick)} ${prof.team?`<span class="pill" style="font-size:12px;vertical-align:middle;color:var(--c)">${esc(prof.team)}</span>`:""}`;
+  $("#pubEloStrip").innerHTML=`
+    <div class="elo-chip">${renderLevelBadge(lvl,30)}<div><div class="elo-val">${Number(prof.elo).toLocaleString("ru-RU")} ELO</div><div class="elo-sub">Уровень ${lvl}</div></div></div>
+    <span class="pill">${esc(prof.country)}</span>
+    ${prof.isPro?'<span class="pill" style="color:#fbbf24;border-color:rgba(251,191,36,.35)">PRO PLAYER</span>':""}
+  `;
+
+  const isFriend=S.friends.some(f=>f.toLowerCase()===prof.nick.toLowerCase());
+  const actWrap=$("#pubActionWrap");
+  if(prof.isSelf){
+    actWrap.innerHTML='<span class="pill" style="color:var(--c)">Ваш профиль</span>';
+  }else{
+    actWrap.innerHTML=`<button class="btn ${isFriend?"ghost":""}" id="pubAddFrBtn" ${isFriend?"disabled":""}>${isFriend?"✓ В друзьях":"+ В друзья"}</button>`;
+    const btn=$("#pubAddFrBtn");
+    if(btn&&!isFriend){
+      btn.onclick=()=>{
+        S.friends.unshift(prof.nick);
+        SFX.partyAdd();
+        save();render();openPlayerProfile(prof.nick);
+        toast(`${prof.nick} добавлен в друзья`);
+      };
+    }
+  }
+
+  const st=prof.stats||{rating:"0.00",winrate:"0%",kd:"0.00",matches:0};
+  $("#pubStatsGrid").innerHTML=`
+    <div class="stat"><b>${esc(st.rating)}</b><small>Rating</small></div>
+    <div class="stat"><b>${esc(st.winrate)}</b><small>Win rate</small></div>
+    <div class="stat"><b>${esc(st.kd)}</b><small>K/D</small></div>
+    <div class="stat"><b>${st.matches||0}</b><small>Матчей</small></div>
+  `;
+  $("#pubMatchHistory").innerHTML=renderMatchHistoryHtml(prof.history);
+  $("#playerProfileModal").classList.add("on");
+}
+
+$("#closePubProf").onclick=()=>$("#playerProfileModal").classList.remove("on");
+$("#playerProfileModal").onclick=e=>{if(e.target===$("#playerProfileModal"))$("#playerProfileModal").classList.remove("on")};
+
+// ==========================================
+// TOURNAMENTS
+// ==========================================
+function renderCups(){
+  const box=$("#cupGrid");if(!box)return;
+  box.innerHTML=S.cups.map(c=>{
+    const joined=S.joinedCups.includes(c.id);
+    return `<div class="cup-card">
+      <div>
+        <span class="pill" style="margin-bottom:8px;color:var(--c);border-color:rgba(0,229,255,.3)">${esc(c.status)}</span>
+        <h3 style="margin-bottom:6px">${esc(c.title)}</h3>
+        <div style="font-size:13px;color:var(--mut)">${esc(c.format)} · ${esc(c.slots)}</div>
+      </div>
+      <div>
+        <div class="cup-prize">${esc(c.prize)}</div>
+        <button class="btn ${joined?"ghost":""}" data-cup="${esc(c.id)}" style="margin-top:10px;width:100%">${joined?"✓ Вы зарегистрированы":"Зарегистрировать состав"}</button>
+      </div>
+    </div>`;
+  }).join("")||'<div class="empty-state" style="grid-column:1/-1"><b>Активных турниров пока нет</b>Добавь турнир через раздел «Админка».</div>';
+  box.querySelectorAll("[data-cup]").forEach(btn=>btn.onclick=()=>{
+    const id=btn.dataset.cup;
+    if(S.joinedCups.includes(id)){
+      S.joinedCups=S.joinedCups.filter(x=>x!==id);
+      toast("Регистрация на турнир отменена");
+    }else{
+      S.joinedCups.push(id);
+      SFX.partyAdd();
+      toast("Состав зарегистрирован на турнир VYRON!");
+    }
+    save();renderCups();
+  });
+  renderCupAdmin();
+}
+
+function renderCupAdmin(){
+  const adm=$("#cupAdmin");if(!adm)return;
+  adm.innerHTML=S.cups.map((c,i)=>`<div class="fr" style="flex-wrap:wrap">
+    <div style="flex:1;min-width:180px">
+      <b>${esc(c.title)}</b> <span class="pill" style="padding:2px 8px;font-size:11px;color:var(--c)">${esc(c.status)}</span>
+      <div style="font-size:12.5px;color:var(--mut);margin-top:3px">${esc(c.format)} · Призовой: <b style="color:#fbbf24">${esc(c.prize)}</b> · ${esc(c.slots)}</div>
+    </div>
+    <button class="btn danger" data-del-cup="${i}" style="padding:6px 12px;font-size:12px">Удалить</button>
+  </div>`).join("")||'<div class="msg">Список турниров пуст. Добавь первый турнир выше.</div>';
+
+  adm.querySelectorAll("[data-del-cup]").forEach(btn=>btn.onclick=()=>{
+    const removed=S.cups.splice(+btn.dataset.delCup,1)[0];
+    S.joinedCups=S.joinedCups.filter(id=>id!==removed.id);
+    save();renderCups();
+    toast(`Турнир «${removed.title}» удалён`);
+  });
+}
+
+$("#addCupBtn").onclick=()=>{
+  const title=$("#newCupTitle").value.trim();
+  if(title.length<2){SFX.error();return toast("Введи название турнира")}
+  const format=$("#newCupFormat").value.trim()||"5v5 · Single Elimination";
+  const prize=$("#newCupPrize").value.trim()||"$5,000";
+  const status=$("#newCupStatus").value.trim()||"Регистрация открыта";
+  const slots=$("#newCupSlots").value.trim()||"0 / 16 команд";
+  const id="cup_"+Date.now()+"_"+Math.random().toString(36).slice(2,5);
+  S.cups.unshift({id,title,format,prize,status,slots});
+  SFX.partyAdd();
+  save();renderCups();
+  $("#newCupTitle").value="";$("#newCupFormat").value="";$("#newCupPrize").value="";
+  toast(`Турнир «${title}» добавлен!`);
+};
+
+// ==========================================
+// OWN PROFILE & FRIENDS RENDER
+// ==========================================
+function render(){
+  const myLvl=getLevelFromElo(S.elo);
+  $("#nm").textContent=S.nick;
+  const myAvUrl=getPlayerAvatar(S.nick,S.av);
+  $("#avL").textContent="";
+  $("#av").style.backgroundImage=`url("${myAvUrl}")`;
+  $("#banner").style.backgroundImage=S.ban?`url(${S.ban})`:"";
+
+  $("#profEloChip").innerHTML=`${renderLevelBadge(myLvl,34)}<div><div class="elo-val">${S.elo.toLocaleString("ru-RU")} ELO</div><div class="elo-sub">Уровень ${myLvl}${myLvl===10?" · MAX LVL":""}</div></div>`;
+
+  // Zeroed or actual stats
+  $("#stRating").textContent=S.myStats.rating||"0.00";
+  $("#stWinrate").textContent=S.myStats.winrate||"0%";
+  $("#stKd").textContent=S.myStats.kd||"0.00";
+  $("#stMatches").textContent=S.myStats.matches||0;
+  $("#myMatchHistory").innerHTML=renderMatchHistoryHtml(S.myHistory);
+
+  const left=Math.ceil((S.nickAt+30*DAY-Date.now())/DAY);
+  $("#nickBtn").disabled=left>0;
+  $("#nickMsg").textContent=left>0?`Следующая смена ника через ${left} дн.`:"Никнейм можно менять раз в 30 дней.";
+
+  $("#frCount").textContent=S.friends.length;
+  $("#frList").innerHTML=S.friends.map((f,i)=>{
+    const on=(f.length+i)%2===0;
+    const inLob=S.lobby.includes(f);
+    const rec=ensurePlayerRecord(f,{elo:900+((f.length*137+i*95)%1350)});
+    const fLvl=getLevelFromElo(rec.elo);
+    const fAv=getPlayerAvatar(f,rec.av);
+    return `<div class="fr">
+      <div class="mini" style="background-image:url('${fAv}')"></div>
+      <div style="flex:1">
+        <b class="clickable-nick" data-open-prof="${esc(f)}">${esc(f)}</b>
+        <div style="display:flex;align-items:center;gap:6px;margin-top:2px">
+          ${renderLevelBadge(fLvl,20)}
+          <small style="color:var(--mut)">${rec.elo} ELO · ${on?"В сети":"Не в сети"}</small>
+        </div>
+      </div>
+      <div class="dot ${on?"on":""}"></div>
+      <button class="btn ghost" data-inv="${esc(f)}" style="padding:6px 10px;font-size:12px" ${inLob?"disabled":""}>${inLob?"В лобби":"+ Лобби"}</button>
+      <button class="btn danger" data-i="${i}" style="padding:6px 10px;font-size:12px">✕</button>
+    </div>`;
+  }).join("")||'<div class="empty-state" style="padding:22px"><b>Список друзей пуст</b>Добавь друзей по никнейму выше, чтобы собирать лобби.</div>';
+
+  $$("#frList [data-open-prof]").forEach(el=>el.onclick=()=>openPlayerProfile(el.dataset.openProf));
+  $$("#frList [data-i]").forEach(b=>b.onclick=()=>{
+    const rem=S.friends.splice(+b.dataset.i,1)[0];
+    S.lobby=S.lobby.filter(x=>x!==rem);
+    SFX.partyKick();
+    save();render();
+  });
+  $$("#frList [data-inv]").forEach(b=>b.onclick=()=>inviteFriend(b.dataset.inv));
+  renderLobby();
+}
+
+$("#av").onclick=()=>$("#avIn").click();
+$("#avIn").onchange=e=>readImg(e.target.files[0],d=>{S.av=d;SFX.partyAdd();save();render();toast("Аватар обновлён")});
+$("#bannerIn").onchange=e=>readImg(e.target.files[0],d=>{S.ban=d;SFX.partyAdd();save();render();toast("Баннер обновлён")});
+$("#nickBtn").onclick=()=>{
+  const v=$("#nick").value.trim();
+  if(v.length<3){SFX.error();return toast("Минимум 3 символа")}
+  S.nick=v;S.nickAt=Date.now();$("#nick").value="";SFX.partyAdd();save();render();renderPlayers();toast("Ник изменён");
+};
+$("#profEloBtn").onclick=()=>{
+  const val=Number($("#profEloIn").value);
+  if(!Number.isFinite(val)||val<101){SFX.error();return toast("Минимальный ELO — 101")}
+  S.elo=Math.round(val);
+  $("#profEloIn").value="";
+  SFX.partyAdd();
+  save();render();renderPlayers();
+  toast(`ELO обновлён: ${S.elo} (Уровень ${getLevelFromElo(S.elo)})`);
+};
+$("#frBtn").onclick=()=>{
+  const v=$("#frIn").value.trim();
+  if(v.length<2){SFX.error();return toast("Введи ник друга")}
+  if(S.friends.some(f=>f.toLowerCase()===v.toLowerCase())){SFX.error();return toast("Уже в друзьях")}
+  S.friends.unshift(v);
+  ensurePlayerRecord(v,{elo:1000});
+  $("#frIn").value="";
+  SFX.partyAdd();
+  save();render();renderPlayers();
+  toast(v+" добавлен в друзья");
+};
+$("#frIn").onkeydown=e=>{if(e.key==="Enter")$("#frBtn").click()};
+
+// ==========================================
+// VYRON 5-PLAYER LOBBY (WITH AVATARS & SOUNDS)
+// ==========================================
+function inviteFriend(name){
+  if(S.lobby.includes(name))return toast(name+" уже в лобби");
+  if(S.lobby.length>=4){SFX.error();return toast("Лобби заполнено (максимум 5 человек)")}
+  S.lobby.push(name);
+  SFX.partyAdd();
+  save();render();renderInviteModal();
+  toast(name+" добавлен в пати");
+}
+function inviteAllFriends(){
+  if(!S.friends.length){SFX.error();return toast("Список друзей пуст — сначала добавь друзей в профиле")}
+  let added=0;
+  for(const f of S.friends){
+    if(S.lobby.length>=4)break;
+    if(!S.lobby.includes(f)){S.lobby.push(f);added++}
+  }
+  save();render();renderInviteModal();
+  if(added>0){SFX.partyAdd();toast(`Приглашено друзей: ${added} (в лобби ${S.lobby.length+1}/5)`)}
+  else toast("Свободных слотов нет или все друзья уже в лобби");
+}
+function renderLobby(){
+  S.lobby=S.lobby.filter(f=>S.friends.includes(f)).slice(0,4);
+  const total=1+S.lobby.length;
+  const myLvl=getLevelFromElo(S.elo);
+  const myAv=getPlayerAvatar(S.nick,S.av);
+  $("#lobbyCount").textContent=`${total} / 5`;
+  let html=`<div class="slot filled">
+    <div class="mini" style="background-image:url('${myAv}')"></div>
+    <b>${esc(S.nick)}</b>
+    <div style="display:flex;align-items:center;gap:4px">${renderLevelBadge(myLvl,22)}<small style="color:#fbbf24">${S.elo} ELO</small></div>
+  </div>`;
+  for(let i=0;i<4;i++){
+    const f=S.lobby[i];
+    if(f){
+      const rec=ensurePlayerRecord(f,{elo:900+((f.length*137+i*95)%1350)});
+      const lvl=getLevelFromElo(rec.elo);
+      const fAv=getPlayerAvatar(f,rec.av);
+      html+=`<div class="slot filled">
+        <div class="mini" style="background-image:url('${fAv}')"></div>
+        <b class="clickable-nick" data-open-prof="${esc(f)}">${esc(f)}</b>
+        <div style="display:flex;align-items:center;gap:4px">${renderLevelBadge(lvl,22)}<small style="color:var(--ok)">${rec.elo} ELO</small></div>
+        <button class="btn ghost" data-kick="${i}" style="padding:3px 9px;font-size:11px;margin-top:2px">Кикнуть</button>
+      </div>`;
+    }else{
+      html+=`<div class="slot empty" data-open-inv="1"><div style="font-size:22px;color:var(--c)">+</div><b>Слот ${i+2}</b><small>Пригласить</small></div>`;
+    }
+  }
+  $("#lobbySlots").innerHTML=html;
+  $$("#lobbySlots [data-open-prof]").forEach(el=>el.onclick=()=>openPlayerProfile(el.dataset.openProf));
+  $$("#lobbySlots [data-kick]").forEach(b=>b.onclick=()=>{
+    const kicked=S.lobby.splice(+b.dataset.kick,1)[0];
+    SFX.partyKick();
+    save();render();toast(kicked+" исключён из лобби");
+  });
+  $$("#lobbySlots [data-open-inv]").forEach(b=>b.onclick=()=>{
+    renderInviteModal();$("#inviteModal").classList.add("on");
+  });
+}
+function renderInviteModal(){
+  const list=$("#inviteFriendsList");if(!list)return;
+  list.innerHTML=S.friends.map((f,i)=>{
+    const inLob=S.lobby.includes(f);
+    const full=S.lobby.length>=4;
+    const rec=ensurePlayerRecord(f,{elo:900+((f.length*137+i*95)%1350)});
+    const lvl=getLevelFromElo(rec.elo);
+    const fAv=getPlayerAvatar(f,rec.av);
+    return `<div class="fr">
+      <div class="mini" style="background-image:url('${fAv}')"></div>
+      <div style="flex:1">
+        <b>${esc(f)}</b>
+        <div style="display:flex;align-items:center;gap:6px;margin-top:2px">${renderLevelBadge(lvl,20)}<small style="color:var(--mut)">${rec.elo} ELO · ${inLob?"Уже в лобби":"В сети"}</small></div>
+      </div>
+      <button class="btn ${inLob?"ghost":""}" data-minv="${esc(f)}" style="padding:7px 14px;font-size:12.5px" ${inLob||full?"disabled":""}>${inLob?"В лобби":"Пригласить"}</button>
+    </div>`;
+  }).join("")||'<div class="empty-state" style="padding:20px"><b>У тебя пока нет друзей</b>Перейди во вкладку «Профиль» и добавь друзей.</div>';
+  list.querySelectorAll("[data-minv]").forEach(b=>b.onclick=()=>inviteFriend(b.dataset.minv));
+}
+$("#inviteAllBtn").onclick=inviteAllFriends;
+$("#modalInviteAllBtn").onclick=inviteAllFriends;
+$("#clearLobbyBtn").onclick=()=>{if(!S.lobby.length)return;S.lobby=[];SFX.partyKick();save();render();toast("Лобби очищено")};
+$("#closeInviteModal").onclick=()=>$("#inviteModal").classList.remove("on");
+$("#doneInviteBtn").onclick=()=>$("#inviteModal").classList.remove("on");
+
+// ==========================================
+// MATCHMAKING & SERVER LOBBY WITH AVATARS
+// ==========================================
+let mode="Premier 5v5",q=null,sec=0;
+$$(".mode").forEach(m=>m.onclick=()=>{
+  if(q)return;
+  $$(".mode").forEach(x=>x.classList.remove("on"));
+  m.classList.add("on");mode=m.dataset.m;
+});
+const fmt=s=>String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+function stop(){
+  clearInterval(q);q=null;sec=0;
+  $("#radar").classList.remove("on");
+  $("#timer").textContent="00:00";
+  $("#playBtn").textContent="▶ НАЙТИ ИГРУ";
+}
+$("#playBtn").onclick=()=>{
+  if(q){stop();SFX.partyKick();$("#pmsg").textContent="Поиск остановлен";return}
+  const partySize=1+S.lobby.length;
+  if(mode==="Wingman 2v2"&&partySize>2){SFX.error();return toast("Для Wingman 2v2 в лобби должно быть не более 2 игроков!")}
+  SFX.searchStart();
+  $("#radar").classList.add("on");
+  $("#playBtn").textContent="✕ ОТМЕНИТЬ ПОИСК";
+  $("#pmsg").textContent=`Поиск сервера VYRON (пати ${partySize}/5) · ${mode} · ${$("#region").value}`;
+  const need=3+Math.floor(Math.random()*4);
+  q=setInterval(()=>{sec++;$("#timer").textContent=fmt(sec);if(sec>=need){stop();found()}},1000);
+};
+let cd;
+function found(){
+  SFX.matchFound();
+  $("#mi").textContent=`${mode} · Пати ${1+S.lobby.length}/5 · Сервер ${$("#region").value}`;
+  $("#modal").classList.add("on");
+  let n=10;$("#cd").textContent=n;
+  cd=setInterval(()=>{$("#cd").textContent=--n;if(n<=0)closeAccept(false)},1000);
+}
+function closeAccept(ok){
+  clearInterval(cd);
+  $("#modal").classList.remove("on");
+  if(ok){
+    SFX.accept();
+    $("#pmsg").textContent="Подключение к серверному лобби VYRON...";
+    openServerLobby();
+  }else{
+    SFX.partyKick();
+    $("#pmsg").textContent="Матч отклонён";
+  }
+}
+$("#acc").onclick=()=>closeAccept(true);
+$("#dec").onclick=()=>closeAccept(false);
+
+const ALL_MAPS=["Mirage","Inferno","Nuke","Ancient","Anubis","Dust2","Overpass"];
+const BOT_POOL=["Kairo","Vexen","RiftWalker","Zedra","Nyx_CS","TarkovKing","Solstice","BreezeAim","Kryo","Maverick","SovaMain","Dusk"];
+let srvState=null,botVetoTimer=null;
+
+function openServerLobby(){
+  clearTimeout(botVetoTimer);
+  const teamSize=mode==="Wingman 2v2"?2:5;
+  const used=new Set([S.nick.toLowerCase(),...S.lobby.map(x=>x.toLowerCase())]);
+  const shuffledBots=[...BOT_POOL].sort(()=>Math.random()-0.5).filter(b=>!used.has(b.toLowerCase()));
+
+  const makeMember=(name,idx)=>{
+    const rec=ensurePlayerRecord(name,{elo:Math.max(101,S.elo+((idx%2===0?1:-1)*((name.length*47)%320)))});
+    const elo=name===S.nick?S.elo:rec.elo;
+    return {nick:name,elo,lvl:getLevelFromElo(elo),av:getPlayerAvatar(name,name===S.nick?S.av:rec.av)};
+  };
+
+  const rawA=[S.nick,...S.lobby].slice(0,teamSize);
+  while(rawA.length<teamSize)rawA.push(shuffledBots.pop()||("Agent_"+rawA.length));
+  const teamA=rawA.map((n,i)=>makeMember(n,i));
+
+  const rawB=[];
+  while(rawB.length<teamSize)rawB.push(shuffledBots.pop()||("Rival_"+(rawB.length+1)));
+  const teamB=rawB.map((n,i)=>makeMember(n,i+5));
+
+  const avgA=Math.round(teamA.reduce((a,b)=>a+b.elo,0)/teamA.length);
+  const avgB=Math.round(teamB.reduce((a,b)=>a+b.elo,0)/teamB.length);
+  $("#teamAAvgElo").textContent="AVG ELO "+avgA;
+  $("#teamBAvgElo").textContent="AVG ELO "+avgB;
+
+  const capA=teamA[Math.floor(Math.random()*teamA.length)].nick;
+  const capB=teamB[Math.floor(Math.random()*teamB.length)].nick;
+
+  const firstTurn=Math.random()<0.5?"A":"B";
+  const srvCode="VYRON-"+Math.floor(1000+Math.random()*9000);
+  const ip=`185.${Math.floor(40+Math.random()*200)}.${Math.floor(10+Math.random()*230)}.${Math.floor(10+Math.random()*230)}:27015`;
+
+  srvState={
+    teamA,teamB,capA,capB,
+    turn:firstTurn,
+    banned:[],
+    picked:null,
+    finished:false,
+    logs:[
+      `Сервер ${srvCode} (${$("#region").value}) запущен.`,
+      `Рандомно выбраны капитаны: ${capA} (Alpha) и ${capB} (Omega).`,
+      `Первым банит карту капитан команды ${firstTurn==="A"?"Alpha ("+capA+")":"Omega ("+capB+")"}.`
+    ],
+    ip,srvCode
+  };
+
+  $("#srvIdTag").textContent=srvCode;
+  $("#srvModeTag").textContent=mode;
+  $("#srvLocationInfo").textContent=`Локация: ${$("#region").value} · IP: ${ip} · Античит VYRON Shield`;
+  $("#srvStatusBadge").textContent="● СТАДИЯ БАНА КАРТ (MAP VETO)";
+  $("#srvStatusBadge").style.color="#38bdf8";
+  $("#connectBox").style.display="none";
+  $("#simFinishBtn").style.display="none";
+  $("#serverModal").classList.add("on");
+
+  renderServerLobby();
+  scheduleBotVetoIfNeeded();
+}
+
+function renderServerLobby(){
+  if(!srvState)return;
+  const {teamA,teamB,capA,capB,turn,banned,picked,logs,ip,srvCode,finished}=srvState;
+
+  $("#teamABox").classList.toggle("active-turn",!picked&&turn==="A");
+  $("#teamBBox").classList.toggle("active-turn",!picked&&turn==="B");
+
+  const renderMemberRow=(m,isCap,isMe)=>`<div class="srv-player ${isCap?"captain":""}">
+    <div style="display:flex;align-items:center;gap:9px">
+      <div class="avatar-box" style="width:34px;height:34px;background-image:url('${m.av}')"></div>
+      <div>
+        <b class="clickable-nick" data-open-prof="${esc(m.nick)}">${esc(m.nick)}</b> ${isMe?'<small style="color:var(--c)">(Вы)</small>':""}
+        <div style="display:flex;align-items:center;gap:5px;margin-top:2px">${renderLevelBadge(m.lvl,18)}<small style="color:var(--mut)">${m.elo} ELO</small></div>
+      </div>
+    </div>
+    ${isCap?'<span class="cap-tag">Капитан</span>':'<span style="font-size:11px;color:var(--mut)">Игрок</span>'}
+  </div>`;
+
+  $("#teamAList").innerHTML=teamA.map(m=>renderMemberRow(m,m.nick===capA,m.nick===S.nick)).join("");
+  $("#teamBList").innerHTML=teamB.map(m=>renderMemberRow(m,m.nick===capB,false)).join("");
+
+  $$("#serverModal [data-open-prof]").forEach(el=>el.onclick=()=>openPlayerProfile(el.dataset.openProf));
+
+  const userIsCaptainA=capA===S.nick;
+  const canUserBan=!picked && turn==="A" && userIsCaptainA;
+
+  if(picked){
+    $("#vetoTurnBanner").innerHTML=`Итоговая карта матча: <span style="color:#34d399;font-size:16px">${picked}</span>`;
+    $("#srvStatusBadge").textContent=finished?"● МАТЧ ЗАВЕРШЁН":"● СЕРВЕР ГОТОВ К ИГРЕ";
+    $("#srvStatusBadge").style.color="#34d399";
+    $("#connectStr").textContent=`connect ${ip}; password ${srvCode.toLowerCase()}`;
+    $("#connectBox").style.display="block";
+    $("#simFinishBtn").style.display=finished?"none":"inline-block";
+  }else if(canUserBan){
+    $("#vetoTurnBanner").innerHTML=`ТВОЙ ХОД, КАПИТАН (${esc(S.nick)})! Нажми на карту, чтобы забанить её`;
+  }else{
+    const activeCap=turn==="A"?capA:capB;
+    const teamLabel=turn==="A"?"Alpha":"Omega";
+    $("#vetoTurnBanner").innerHTML=`Капитан команды ${teamLabel} (<b>${esc(activeCap)}</b>) выбирает бан карты...`;
+  }
+
+  $("#mapPool").innerHTML=ALL_MAPS.map(m=>{
+    const isBanned=banned.includes(m);
+    const isPicked=picked===m;
+    if(isPicked){
+      return `<button class="map-card picked" disabled><div><small style="color:#6ee7b7;display:block">ВЫБРАННАЯ КАРТА</small><b style="font-size:18px">${m}</b></div><span style="font-size:13px;font-weight:800;color:#6ee7b7">ACTIVE</span></button>`;
+    }
+    return `<button class="map-card ${isBanned?"banned":""}" data-map="${m}" ${isBanned||!canUserBan?"disabled":""}>
+      <b>${m}</b>
+      <span style="font-size:11px;color:${isBanned?"#ff7b86":"var(--mut)"}">${isBanned?"BANNED":(canUserBan?"БАН ✕":"Ожидание")}</span>
+    </button>`;
+  }).join("");
+
+  $$("#mapPool [data-map]").forEach(btn=>btn.onclick=()=>{
+    if(!canUserBan)return;
+    banMap(btn.dataset.map,capA,"Alpha");
+  });
+
+  $("#vetoLog").innerHTML=logs.map(l=>`<div>• ${esc(l)}</div>`).join("");
+  $("#vetoLog").scrollTop=$("#vetoLog").scrollHeight;
+}
+
+function banMap(mapName,captainName,teamLabel){
+  if(!srvState||srvState.picked||srvState.banned.includes(mapName))return;
+  SFX.banMap();
+  srvState.banned.push(mapName);
+  srvState.logs.push(`Капитан ${captainName} (${teamLabel}) забанил карту ${mapName}.`);
+
+  const remaining=ALL_MAPS.filter(m=>!srvState.banned.includes(m));
+  if(remaining.length===1){
+    srvState.picked=remaining[0];
+    srvState.logs.push(`Осталась карта ${srvState.picked}! Сервер запускает матч.`);
+    SFX.mapPicked();
+    renderServerLobby();
+    toast(`Карта выбрана: ${srvState.picked}`);
+    return;
+  }
+
+  srvState.turn=srvState.turn==="A"?"B":"A";
+  renderServerLobby();
+  scheduleBotVetoIfNeeded();
+}
+
+function scheduleBotVetoIfNeeded(){
+  clearTimeout(botVetoTimer);
+  if(!srvState||srvState.picked)return;
+  const userIsCaptainA=srvState.capA===S.nick;
+  const isUserTurn=srvState.turn==="A"&&userIsCaptainA;
+  if(isUserTurn)return;
+
+  botVetoTimer=setTimeout(()=>{
+    if(!srvState||srvState.picked)return;
+    const remaining=ALL_MAPS.filter(m=>!srvState.banned.includes(m));
+    if(remaining.length<=1)return;
+    const pickBan=remaining[Math.floor(Math.random()*remaining.length)];
+    const cap=srvState.turn==="A"?srvState.capA:srvState.capB;
+    const lbl=srvState.turn==="A"?"Alpha":"Omega";
+    banMap(pickBan,cap,lbl);
+  },1150);
+}
+
+// Simulate match completion so match history and stats populate dynamically from 0
+$("#simFinishBtn").onclick=()=>{
+  if(!srvState||!srvState.picked||srvState.finished)return;
+  srvState.finished=true;
+  const win=Math.random()<0.55;
+  const myRounds=win?13:Math.floor(4+Math.random()*8);
+  const oppRounds=win?Math.floor(4+Math.random()*8):13;
+  const score=`${myRounds}:${oppRounds}`;
+  const date=new Date().toLocaleDateString("ru-RU");
+
+  const applyMatch=(nick,isWin)=>{
+    const kdVal=(isWin?(1.05+Math.random()*0.55):(0.65+Math.random()*0.45)).toFixed(2);
+    const rtgVal=(Number(kdVal)*0.96).toFixed(2);
+    const delta=isWin?25:-22;
+    if(nick===S.nick){
+      S.elo=Math.max(101,S.elo+delta);
+      const prevM=S.myStats.matches||0;
+      const newM=prevM+1;
+      const prevWins=Math.round((parseFloat(S.myStats.winrate)||0)*prevM/100);
+      const newWins=prevWins+(isWin?1:0);
+      S.myStats={
+        rating:prevM===0?rtgVal:(((Number(S.myStats.rating)*prevM)+Number(rtgVal))/newM).toFixed(2),
+        winrate:Math.round((newWins/newM)*100)+"%",
+        kd:prevM===0?kdVal:(((Number(S.myStats.kd)*prevM)+Number(kdVal))/newM).toFixed(2),
+        matches:newM
+      };
+      S.myHistory.unshift({win:isWin,map:srvState.picked,mode,score,kd:kdVal,eloDelta:delta,date});
+    }else{
+      const vp=S.players.find(p=>p.nick.toLowerCase()===nick.toLowerCase());
+      if(vp){
+        vp.elo=Math.max(101,(vp.elo||1000)+delta);
+        const prevM=vp.stats?.matches||0;
+        const newM=prevM+1;
+        const prevWins=Math.round((parseFloat(vp.stats?.winrate)||0)*prevM/100);
+        const newWins=prevWins+(isWin?1:0);
+        vp.stats={
+          rating:prevM===0?rtgVal:(((Number(vp.stats.rating)*prevM)+Number(rtgVal))/newM).toFixed(2),
+          winrate:Math.round((newWins/newM)*100)+"%",
+          kd:prevM===0?kdVal:(((Number(vp.stats.kd)*prevM)+Number(kdVal))/newM).toFixed(2),
+          matches:newM
+        };
+        if(!Array.isArray(vp.history))vp.history=[];
+        vp.history.unshift({win:isWin,map:srvState.picked,mode,score,kd:kdVal,eloDelta:delta,date});
+      }
+    }
+  };
+
+  srvState.teamA.forEach(m=>applyMatch(m.nick,win));
+  srvState.teamB.forEach(m=>applyMatch(m.nick,!win));
+  srvState.logs.push(`Матч завершён со счётом ${score} (${win?"Победа Team Alpha":"Победа Team Omega"}). Статистика обновлена.`);
+
+  if(win)SFX.matchFound();else SFX.banMap();
+  save();render();renderPlayers();renderServerLobby();
+  toast(win?`Победа ${score}! +25 ELO`:`Поражение ${score}. -22 ELO`);
+};
+
+$("#leaveServerBtn").onclick=()=>{
+  clearTimeout(botVetoTimer);
+  srvState=null;
+  $("#serverModal").classList.remove("on");
+  $("#pmsg").textContent="Вы вышли из серверного лобби";
+};
+$("#copyConnectBtn").onclick=()=>{
+  const txt=$("#connectStr").textContent;
+  navigator.clipboard?.writeText(txt);
+  toast("Команда подключения скопирована!");
+};
+
+// ==========================================
+// TEAMS
+// ==========================================
+function normalizeTeam(t){
+  const players=Array.isArray(t.players)?[...t.players,"","","","",""].slice(0,5):["","","","",""];
+  return {
+    name:t.name||"Team",
+    country:t.country||"EU",
+    points:Math.max(0,Number(t.points)||0),
+    delta:Number(t.delta)||0,
+    players,
+    coach:typeof t.coach==="string"?t.coach:""
+  };
+}
+S.teams=S.teams.map(normalizeTeam);
+
+function renderTeams(){
+  $("#tl").innerHTML=S.teams.map((t,i)=>{
+    const rosterHtml=t.players.filter(Boolean).map(p=>`<span class="rtag">${esc(p)}</span>`).join("")+(t.coach?`<span class="rtag coach">Тренер: ${esc(t.coach)}</span>`:"");
+    return `<div class="it">
+      <div class="rk">#${i+1}</div>
+      <div>
+        <b style="font-size:17px">${esc(t.name)}</b> <span class="pill" style="padding:2px 8px;font-size:11px">${esc(t.country)}</span>
+        <div class="roster-tags">${rosterHtml}</div>
+      </div>
+      <div class="x"><b>${t.points}</b> <small style="color:var(--mut)">PTS</small></div>
+      <div class="${t.delta>0?"up":t.delta<0?"dn":""}">${t.delta>0?"▲"+t.delta:t.delta<0?"▼"+-t.delta:"—"}</div>
+    </div>`;
+  }).join("")||'<div class="empty-state"><b>Список команд пуст</b>Открой «Админка», чтобы добавить команды с 5 игроками и 1 тренером.</div>';
+  renderTeamAdmin();
+}
+
+function renderTeamAdmin(){
+  const box=$("#teamAdmin");if(!box)return;
+  box.innerHTML=S.teams.map((t,i)=>`<div class="team-adm-card">
+    <div class="row" style="flex-wrap:wrap">
+      <b style="width:30px;font-family:'Rajdhani',sans-serif;font-size:18px">#${i+1}</b>
+      <input data-team="${i}" data-field="name" value="${esc(t.name)}" maxlength="24" placeholder="Название" style="flex:1;min-width:130px">
+      <input data-team="${i}" data-field="country" value="${esc(t.country)}" maxlength="6" placeholder="Регион" style="width:75px">
+      <input data-team="${i}" data-field="points" type="number" min="0" value="${t.points}" placeholder="Очки" style="width:95px">
+      <button class="btn ghost" data-move="${i}" data-dir="-1" ${i===0?"disabled":""}>↑</button>
+      <button class="btn ghost" data-move="${i}" data-dir="1" ${i===S.teams.length-1?"disabled":""}>↓</button>
+      <button class="btn danger" data-del="${i}">Удалить</button>
+    </div>
+    <div class="roster-grid">
+      ${[0,1,2,3,4].map(pi=>`<input data-team="${i}" data-player="${pi}" value="${esc(t.players[pi]||"")}" maxlength="20" placeholder="Игрок ${pi+1}">`).join("")}
+      <input data-team="${i}" data-coach="1" value="${esc(t.coach||"")}" maxlength="20" placeholder="Тренер" style="border-color:rgba(245,158,11,.45)">
+    </div>
+  </div>`).join("")||'<div class="msg">Команд пока нет. Добавь первую команду выше.</div>';
+
+  box.querySelectorAll("input").forEach(inp=>inp.onchange=()=>{
+    const i=+inp.dataset.team;
+    if(inp.dataset.field==="name")S.teams[i].name=inp.value.trim()||S.teams[i].name;
+    if(inp.dataset.field==="country")S.teams[i].country=inp.value.trim()||S.teams[i].country;
+    if(inp.dataset.field==="points")S.teams[i].points=Math.max(0,+inp.value||0);
+    if(inp.dataset.player!==undefined)S.teams[i].players[+inp.dataset.player]=inp.value.trim();
+    if(inp.dataset.coach!==undefined)S.teams[i].coach=inp.value.trim();
+    save();renderTeams();
+  });
+  box.querySelectorAll("[data-move]").forEach(btn=>btn.onclick=()=>{
+    const i=+btn.dataset.move,j=i+(+btn.dataset.dir);
+    if(j<0||j>=S.teams.length)return;
+    [S.teams[i],S.teams[j]]=[S.teams[j],S.teams[i]];
+    save();renderTeams();
+  });
+  box.querySelectorAll("[data-del]").forEach(btn=>btn.onclick=()=>{
+    const removed=S.teams.splice(+btn.dataset.del,1)[0];
+    save();renderTeams();
+    toast(`Команда «${removed.name}» удалена`);
+  });
+}
+
+$("#addTeamBtn").onclick=()=>{
+  const name=$("#newTeamName").value.trim();
+  if(name.length<2){SFX.error();return toast("Введи название команды")}
+  const country=$("#newTeamCountry").value.trim().toUpperCase()||"EU";
+  const points=Math.max(0,Number($("#newTeamPoints").value)||0);
+  const players=[
+    $("#newP1").value.trim()||"Player 1",
+    $("#newP2").value.trim()||"Player 2",
+    $("#newP3").value.trim()||"Player 3",
+    $("#newP4").value.trim()||"Player 4",
+    $("#newP5").value.trim()||"Player 5"
+  ];
+  const coach=$("#newCoach").value.trim()||"Coach";
+  S.teams.push({name,country,points,delta:0,players,coach});
+  SFX.partyAdd();
+  save();renderTeams();
+  ["#newTeamName","#newTeamCountry","#newP1","#newP2","#newP3","#newP4","#newP5","#newCoach"].forEach(id=>$(id).value="");
+  $("#newTeamPoints").value="1000";
+  toast(`Команда «${name}» добавлена!`);
+};
+
+// ==========================================
+// WORLD PRO PLAYERS (SEPARATE TAB & ADMIN EDITOR)
+// ==========================================
+function renderWorldPlayers(){
+  S.worldPlayers.sort((a,b)=>(Number(b.points)||0)-(Number(a.points)||0));
+  $("#wl").innerHTML=S.worldPlayers.map((p,i)=>{
+    const av=getPlayerAvatar(p.nick,p.av);
+    return `<div class="it">
+      <div class="rk">#${i+1}</div>
+      <div style="display:flex;align-items:center;gap:12px">
+        <div class="avatar-box" style="width:42px;height:42px;background-image:url('${av}')"></div>
+        <div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <b class="clickable-nick" data-open-prof="${esc(p.nick)}" style="font-size:17px">${esc(p.nick)}</b>
+            <span class="pill" style="padding:2px 8px;font-size:11px;margin:0;color:var(--c)">${esc(p.team||"Free Agent")}</span>
+            <span class="pill" style="padding:2px 8px;font-size:11px;margin:0">${esc(p.country||"EU")}</span>
+          </div>
+          <small style="color:var(--mut)">Про-игрок · Нажми на ник, чтобы открыть профиль</small>
+        </div>
+      </div>
+      <div class="x">Pro Rating <b>${esc(p.rating||"1.20")}</b></div>
+      <div><b>${Number(p.points||0)}</b> <small style="color:var(--mut)">PTS</small></div>
+    </div>`;
+  }).join("")||'<div class="empty-state"><b>Список игроков мира пуст</b>Добавь киберспортсменов через «Админку».</div>';
+
+  $$("#wl [data-open-prof]").forEach(el=>el.onclick=()=>openPlayerProfile(el.dataset.openProf));
+
+  const adm=$("#worldPlayerAdmin");if(!adm)return;
+  adm.innerHTML=S.worldPlayers.map((p,i)=>`<div class="fr" style="flex-wrap:wrap">
+    <b style="width:28px">#${i+1}</b>
+    <div style="flex:1;min-width:160px">
+      <b>${esc(p.nick)}</b> <span class="pill" style="padding:2px 7px;font-size:11px">${esc(p.team||"FA")}</span>
+      <small style="color:var(--mut)">(${esc(p.country)} · Rating ${esc(p.rating)})</small>
+    </div>
+    <input type="number" min="0" value="${p.points||0}" data-w-pts="${i}" style="width:95px;padding:6px 10px;font-size:13px" title="Очки рейтинга">
+    <button class="btn danger" data-del-wpl="${i}" style="padding:6px 12px;font-size:12px">Удалить</button>
+  </div>`).join("")||'<div class="msg">Киберспортсменов пока нет.</div>';
+
+  adm.querySelectorAll("[data-w-pts]").forEach(inp=>inp.onchange=()=>{
+    S.worldPlayers[+inp.dataset.wPts].points=Math.max(0,Math.round(Number(inp.value)||0));
+    save();renderWorldPlayers();toast("Очки киберспортсмена обновлены");
+  });
+  adm.querySelectorAll("[data-del-wpl]").forEach(btn=>btn.onclick=()=>{
+    const rem=S.worldPlayers.splice(+btn.dataset.delWpl,1)[0];
+    SFX.partyKick();
+    save();renderWorldPlayers();toast(`Киберспортсмен ${rem.nick} удалён`);
+  });
+}
+
+$("#addWPlBtn").onclick=()=>{
+  const nick=$("#newWPlNick").value.trim();
+  if(nick.length<2){SFX.error();return toast("Введи ник киберспортсмена")}
+  const team=$("#newWPlTeam").value.trim()||"Free Agent";
+  const country=$("#newWPlCountry").value.trim().toUpperCase()||"EU";
+  const rating=$("#newWPlRating").value.trim()||"1.20";
+  const points=Math.max(0,Math.round(Number($("#newWPlPoints").value)||900));
+  S.worldPlayers.push({
+    nick,team,country,rating,points,elo:2500,
+    stats:{rating:"0.00",winrate:"0%",kd:"0.00",matches:0},
+    history:[]
+  });
+  SFX.partyAdd();
+  save();renderWorldPlayers();
+  $("#newWPlNick").value="";$("#newWPlTeam").value="";$("#newWPlCountry").value="";
+  toast(`Киберспортсмен ${nick} добавлен в Топ игроков мира!`);
+};
+
+// ==========================================
+// VYRON LADDER PLAYERS (AUTO-SORTED BY ELO, NO DELETE — ONLY BAN OR ELO EDIT)
+// ==========================================
+function getCombinedVyronLadder(){
+  const now=Date.now();
+  const activeBannedSet=new Set(
+    S.bans.filter(b=>b.until===0||b.until>now).map(b=>b.nick.toLowerCase())
+  );
+  // Combine self + registered VYRON ladder players
+  const map=new Map();
+  S.players.forEach(p=>{
+    map.set(p.nick.toLowerCase(),{
+      nick:p.nick,
+      country:p.country||"EU",
+      elo:Math.max(101,Number(p.elo)||1000),
+      av:p.av||"",
+      stats:p.stats||{rating:"0.00",winrate:"0%",kd:"0.00",matches:0},
+      isSelf:false
+    });
+  });
+  map.set(S.nick.toLowerCase(),{
+    nick:S.nick,
+    country:"EU",
+    elo:S.elo,
+    av:S.av,
+    stats:S.myStats,
+    isSelf:true
+  });
+
+  const arr=[...map.values()].filter(p=>!activeBannedSet.has(p.nick.toLowerCase()));
+  arr.sort((a,b)=>b.elo-a.elo);
+  return arr;
+}
+
+function renderPlayers(){
+  const ladder=getCombinedVyronLadder();
+  $("#pl").innerHTML=ladder.map((p,i)=>{
+    const lvl=getLevelFromElo(p.elo);
+    const av=getPlayerAvatar(p.nick,p.av);
+    const st=p.stats||{rating:"0.00",winrate:"0%",kd:"0.00",matches:0};
+    return `<div class="it">
+      <div class="rk">#${i+1}</div>
+      <div style="display:flex;align-items:center;gap:12px">
+        <div class="avatar-box" style="width:42px;height:42px;background-image:url('${av}')"></div>
+        <div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <b class="clickable-nick" data-open-prof="${esc(p.nick)}" style="font-size:17px">${esc(p.nick)}</b>
+            ${p.isSelf?'<span class="pill" style="padding:2px 8px;font-size:10.5px;margin:0;color:var(--c)">Вы</span>':""}
+            <span class="pill" style="padding:2px 8px;font-size:11px;margin:0">${esc(p.country)}</span>
+          </div>
+          <div class="pl-meta">
+            ${renderLevelBadge(lvl,26)}
+            <span style="font-family:'Rajdhani',sans-serif;font-weight:700;font-size:15px;color:#e2e8f0">${Number(p.elo).toLocaleString("ru-RU")} ELO</span>
+            <small style="color:var(--mut)">· Уровень ${lvl} · Матчей: ${st.matches||0}</small>
+          </div>
+        </div>
+      </div>
+      <div class="x">Rating <b>${esc(st.rating||"0.00")}</b></div>
+      <div>${renderLevelBadge(lvl,34)}</div>
+    </div>`;
+  }).join("")||'<div class="empty-state"><b>Список игроков VYRON пуст</b></div>';
+
+  $$("#pl [data-open-prof]").forEach(el=>el.onclick=()=>openPlayerProfile(el.dataset.openProf));
+
+  // Admin moderation list: NO delete button, ONLY Ban button & ELO adjustment
+  const adm=$("#vyronLadderAdmin");if(!adm)return;
+  adm.innerHTML=ladder.map((p,i)=>{
+    const lvl=getLevelFromElo(p.elo);
+    return `<div class="fr" style="flex-wrap:wrap">
+      <b style="width:28px">#${i+1}</b>
+      <div style="flex:1;min-width:150px">
+        <b class="clickable-nick" data-open-prof="${esc(p.nick)}">${esc(p.nick)}</b> ${p.isSelf?'<small style="color:var(--c)">(Вы)</small>':""}
+        <div style="display:flex;align-items:center;gap:6px;margin-top:3px">
+          ${renderLevelBadge(lvl,22)}
+          <span style="font-size:12.5px;font-weight:700;color:#cbd5e1">${p.elo} ELO</span>
+          <small style="color:var(--mut)">(LVL ${lvl})</small>
+        </div>
+      </div>
+      <input type="number" min="101" max="9999" value="${p.elo}" data-ladder-elo="${esc(p.nick)}" style="width:92px;padding:6px 10px;font-size:13px" title="Изменить ELO">
+      ${p.isSelf?'<span class="pill" style="margin:0;font-size:11px">Ваш аккаунт</span>':`<button class="btn danger" data-quick-ban="${esc(p.nick)}" style="padding:6px 12px;font-size:12px">Забанить</button>`}
+    </div>`;
+  }).join("");
+
+  adm.querySelectorAll("[data-open-prof]").forEach(el=>el.onclick=()=>openPlayerProfile(el.dataset.openProf));
+  adm.querySelectorAll("[data-ladder-elo]").forEach(inp=>inp.onchange=()=>{
+    const targetNick=inp.dataset.ladderElo;
+    const newElo=Math.max(101,Math.round(Number(inp.value)||101));
+    if(targetNick.toLowerCase()===S.nick.toLowerCase()){
+      S.elo=newElo;
+    }else{
+      const vp=S.players.find(x=>x.nick.toLowerCase()===targetNick.toLowerCase());
+      if(vp)vp.elo=newElo;
+    }
+    SFX.partyAdd();
+    save();render();renderPlayers();
+    toast(`ELO игрока ${targetNick} обновлён (${newElo})`);
+  });
+  adm.querySelectorAll("[data-quick-ban]").forEach(btn=>btn.onclick=()=>{
+    const targetNick=btn.dataset.quickBan;
+    S.bans=S.bans.filter(b=>b.nick.toLowerCase()!==targetNick.toLowerCase());
+    S.bans.unshift({nick:targetNick,reason:"Блокировка из ладдера VYRON",until:0,created:Date.now()});
+    SFX.banUser();
+    save();renderBans();renderPlayers();
+    toast(`Игрок ${targetNick} забанен и скрыт из ладдера`);
+  });
+}
+
+function renderEloLegend(){
+  const box=$("#eloLegend");if(!box)return;
+  box.innerHTML=ELO_RANGES.map(r=>`
+    <div class="elo-leg-item">
+      ${renderLevelBadge(r.lvl,28)}
+      <div><b>Уровень ${r.lvl}</b><span>${r.label} ELO</span></div>
+    </div>
+  `).join("");
+}
+
+// ==========================================
+// BANS
+// ==========================================
+function renderBans(){
+  const now=Date.now();
+  S.bans=S.bans.filter(b=>b.until===0||b.until>now);
+  $("#banList").innerHTML=S.bans.map((b,i)=>`<div class="fr" style="flex-wrap:wrap">
+    <div style="flex:1;min-width:140px"><b>${esc(b.nick)}</b><br><small style="color:var(--mut)">${esc(b.reason||"Нарушение правил")} · ${b.until===0?"Навсегда":"до "+new Date(b.until).toLocaleString()}</small></div>
+    <button class="btn ghost" data-unban="${i}">Снять</button>
+  </div>`).join("")||'<div class="msg">Активных банов нет.</div>';
+  $("#banList").querySelectorAll("[data-unban]").forEach(btn=>btn.onclick=()=>{
+    S.bans.splice(+btn.dataset.unban,1);
+    SFX.partyAdd();
+    save();renderBans();renderPlayers();toast("Бан снят");
+  });
+}
+$("#banDuration").onchange=()=>{$("#customBanRow").style.display=$("#banDuration").value==="custom"?"flex":"none"};
+$("#banBtn").onclick=()=>{
+  const nick=$("#banNick").value.trim();
+  if(nick.length<2){SFX.error();$("#banMsg").textContent="Укажи ник игрока.";return}
+  let hours=$("#banDuration").value==="custom"?Number($("#customBanHours").value):Number($("#banDuration").value);
+  if($("#banDuration").value==="custom"&&(!Number.isFinite(hours)||hours<1||hours>87600)){SFX.error();toast("Срок должен быть от 1 до 87600 часов");return}
+  const until=hours===0?0:Date.now()+hours*3600000;
+  S.bans=S.bans.filter(b=>b.nick.toLowerCase()!==nick.toLowerCase());
+  S.bans.unshift({nick,reason:$("#banReason").value.trim()||"Подозрение на читы",until,created:Date.now()});
+  SFX.banUser();
+  save();renderBans();renderPlayers();$("#banMsg").textContent=`Бан для ${nick} применён.`;$("#banNick").value="";$("#banReason").value="";toast("Бан выдан");
+};
+$("#clearBans").onclick=()=>{S.bans=[];SFX.partyAdd();save();renderBans();renderPlayers();toast("Список банов очищен")};
+$("#exportAdmin").onclick=()=>{
+  const data=JSON.stringify({bans:S.bans,teams:S.teams,worldPlayers:S.worldPlayers,players:S.players,cups:S.cups},null,2);
+  const blob=new Blob([data],{type:"application/json"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="vyron-export.json";a.click();URL.revokeObjectURL(a.href);
+};
+
+mountNavAndSectionIcons();
+updateSoundBtn();
+renderCups();
+renderEloLegend();
+renderTeams();
+renderWorldPlayers();
+renderPlayers();
+renderBans();
+render();
+</script>
+</body>
+</html>
